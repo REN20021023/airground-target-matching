@@ -1,0 +1,238 @@
+{
+  "health": {
+    "status": "ok",
+    "service": "AirGround-Align Studio",
+    "version": "6.0.0",
+    "config_digest": "4ab0429197a8833f",
+    "n_datasets": 3,
+    "n_scenes": 7,
+    "n_total_frames": 1043,
+    "n_catalog_scenes": 26,
+    "n_catalog_frames": 5007
+  },
+  "datasets_catalog": [
+    {
+      "id": "griffin25m_7scenes",
+      "label": "Griffin-25m 下游 7 景留出 (1,043 帧 · 仿真视觉3D预测框)",
+      "modality": "CARLA-AirSim Camera 3D Predicted Boxes (downstream held-out)",
+      "n_scenes": 7,
+      "n_frames": 1043
+    },
+    {
+      "id": "griffin25m_unseen_val",
+      "label": "Griffin-25m 官方未见 val (10 景 1,490 帧 · 零训练集重合)",
+      "modality": "CARLA-AirSim Camera 3D Predicted Boxes (official unseen val, 0/1490 overlap)",
+      "n_scenes": 10,
+      "n_frames": 1490
+    },
+    {
+      "id": "v2u4real_val",
+      "label": "V2U4Real 实采车-机标注中心 (CVPR 2026 · 9 景 2,474 帧)",
+      "modality": "Real-World Vehicle+UAV Ouster LiDAR Annotation Box Centers (CVPR 2026)",
+      "n_scenes": 9,
+      "n_frames": 2474
+    }
+  ],
+  "test_1_analytical_rigid": {
+    "n_trials": 100,
+    "max_translation_err_m": 1.432144669219779e-14,
+    "max_yaw_err_deg": 1.0658141036401503e-14,
+    "passed": true
+  },
+  "test_1_offline_bit_parity": {
+    "n_frames": 1043,
+    "http_no_hist_f1": 0.080602,
+    "http_rc_re_plus_f1": 0.635406,
+    "http_budget_st_rc_f1": 0.63632,
+    "http_budget_st_rc_plus_f1": 0.642041,
+    "expected_rc_re_plus_f1": 0.635406,
+    "expected_budget_st_rc_f1": 0.63632,
+    "expected_budget_st_rc_plus_f1": 0.642041,
+    "bit_exact_match": true
+  },
+  "test_2_anomaly_interception": [
+    {
+      "name": "extreme_drift_5m_22deg",
+      "no_hist_f1": 0.0,
+      "budget_st_rc_f1": 0.83141,
+      "gain_pp": 83.14,
+      "over_eta": 0,
+      "passed": true
+    },
+    {
+      "name": "transient_jitter_budget_guard",
+      "fixed_2_max_loss_m": 2.5547,
+      "fixed_2_over_eta": 3,
+      "budget_st_rc_max_loss_m": 0.0,
+      "budget_st_rc_over_eta": 0,
+      "passed": true
+    },
+    {
+      "name": "heavy_50pct_idswap_immunity",
+      "precision": 0.97012,
+      "f1": 0.83141,
+      "over_eta": 0,
+      "passed": true
+    },
+    {
+      "name": "sparse_empty_safe_fallback",
+      "one_obj_triggered": false,
+      "one_obj_reason": "few_nodes",
+      "empty_triggered": false,
+      "passed": true
+    },
+    {
+      "name": "abrupt_pose_switch_auto_reset",
+      "no_hist_f1": 0.41572,
+      "rc_f1": 0.83141,
+      "budget_st_rc_plus_f1": 0.83141,
+      "pose_assists": 0,
+      "over_eta": 0,
+      "passed": true
+    }
+  ],
+  "test_3_capacity_1043_frames": {
+    "total_frames": 1043,
+    "total_wall_s": 14.171,
+    "aggregate_mean_ms": 13.587,
+    "aggregate_fps": 73.6,
+    "total_over_eta_frames": 0,
+    "total_over_eta_frames_stp": 0,
+    "total_pose_assists": 22,
+    "per_scene": [
+      {
+        "scene": "scene_15",
+        "n_frames": 149,
+        "total_ms": 2634.24,
+        "mean_ms": 17.65,
+        "p95_ms": 25.411,
+        "p99_ms": 37.169,
+        "fps": 56.56,
+        "st_rc_f1": 0.54944,
+        "st_rc_plus_f1": 0.55236,
+        "pose_assists": 1,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_2",
+        "n_frames": 149,
+        "total_ms": 663.04,
+        "mean_ms": 4.43,
+        "p95_ms": 8.053,
+        "p99_ms": 10.293,
+        "fps": 224.72,
+        "st_rc_f1": 0.62424,
+        "st_rc_plus_f1": 0.65084,
+        "pose_assists": 8,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_26",
+        "n_frames": 149,
+        "total_ms": 2339.53,
+        "mean_ms": 15.671,
+        "p95_ms": 20.701,
+        "p99_ms": 21.556,
+        "fps": 63.69,
+        "st_rc_f1": 0.83141,
+        "st_rc_plus_f1": 0.83141,
+        "pose_assists": 0,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_27",
+        "n_frames": 149,
+        "total_ms": 1105.94,
+        "mean_ms": 7.4,
+        "p95_ms": 14.418,
+        "p99_ms": 16.477,
+        "fps": 134.73,
+        "st_rc_f1": 0.70328,
+        "st_rc_plus_f1": 0.70328,
+        "pose_assists": 0,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_29",
+        "n_frames": 149,
+        "total_ms": 875.75,
+        "mean_ms": 5.857,
+        "p95_ms": 9.445,
+        "p99_ms": 10.814,
+        "fps": 170.14,
+        "st_rc_f1": 0.6132,
+        "st_rc_plus_f1": 0.63562,
+        "pose_assists": 9,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_38",
+        "n_frames": 149,
+        "total_ms": 1154.46,
+        "mean_ms": 7.723,
+        "p95_ms": 13.713,
+        "p99_ms": 14.857,
+        "fps": 129.06,
+        "st_rc_f1": 0.61806,
+        "st_rc_plus_f1": 0.62299,
+        "pose_assists": 3,
+        "over_eta": 0
+      },
+      {
+        "scene": "scene_42",
+        "n_frames": 149,
+        "total_ms": 733.36,
+        "mean_ms": 4.902,
+        "p95_ms": 7.718,
+        "p99_ms": 8.454,
+        "fps": 203.17,
+        "st_rc_f1": 0.51824,
+        "st_rc_plus_f1": 0.51977,
+        "pose_assists": 1,
+        "over_eta": 0
+      }
+    ]
+  },
+  "test_4_multidataset_http_verification": {
+    "griffin25m_unseen_val": {
+      "n_scenes": 10,
+      "total_frames": 1490,
+      "total_wall_s": 5.151,
+      "aggregate_mean_ms": 3.457,
+      "aggregate_fps": 289.29,
+      "http_rc_f1": 0.156658,
+      "http_st_rc_f1": 0.157864,
+      "http_st_rc_plus_f1": 0.164894,
+      "expected_rc_f1": 0.156658,
+      "expected_st_rc_f1": 0.157864,
+      "expected_st_rc_plus_f1": 0.164894,
+      "total_pose_assists": 82,
+      "total_over_eta_st": 0,
+      "total_over_eta_stp": 0,
+      "has_ransac_safegate_baseline": true,
+      "passed": true
+    },
+    "v2u4real_val": {
+      "n_scenes": 9,
+      "total_frames": 2474,
+      "total_wall_s": 22.309,
+      "aggregate_mean_ms": 9.018,
+      "aggregate_fps": 110.9,
+      "http_rc_f1": 0.958709,
+      "http_st_rc_f1": 0.958096,
+      "http_st_rc_plus_f1": 0.958106,
+      "expected_rc_f1": 0.958709,
+      "expected_st_rc_f1": 0.958096,
+      "expected_st_rc_plus_f1": 0.958106,
+      "total_pose_assists": 1,
+      "total_over_eta_st": 0,
+      "total_over_eta_stp": 0,
+      "has_ransac_safegate_baseline": true,
+      "passed": true
+    }
+  },
+  "single_frame_sample_latency_ms": 6.493,
+  "single_frame_has_ransac_safegate": true,
+  "sqlite_persisted_runs": 33,
+  "all_passed": true
+}

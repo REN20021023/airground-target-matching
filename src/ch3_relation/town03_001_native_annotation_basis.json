@@ -1,0 +1,2802 @@
+{
+  "schema": "griffin25m-native-annotation-basis-v1",
+  "status": "native_label_basis_pinned_converted_annotation_not_examined",
+  "release": "griffin_50scenes_25m",
+  "native_scene": "Town03-001",
+  "converted_scene_token": "scene_1",
+  "roster": {
+    "path": "experiments_real/ch3_relation/griffin25m_calib_roster.json",
+    "sha256": "1a2210ada415cd45b65554dbf323e04a5d2a4be0285d3adc0f4d7f97caf4100e",
+    "planned_frame_pairs": 149
+  },
+  "converter_sources_read_only": {
+    "trans_kitti2nuscenes.py": {
+      "path": "runs/TopologyRelations/PersonTopology_MAVREC/official_repro/repos/Griffin_official_api_snapshot/tools/griffin_data_converter/trans_kitti2nuscenes.py",
+      "sha256": "54440872935cfb0e9738ac744e07ae97fb39ae980a2932517e95a0a427aea2d2"
+    },
+    "data_utils.py": {
+      "path": "runs/TopologyRelations/PersonTopology_MAVREC/official_repro/repos/Griffin_official_api_snapshot/tools/griffin_data_converter/data_utils.py",
+      "sha256": "78572013799c06ed12ca6a9c23def1763d8b7ff612ca8f560153b3e092bfafbf"
+    }
+  },
+  "source_class_rule": {
+    "pedestrian": "pedestrian",
+    "car": "car",
+    "truck": "car",
+    "bus": "car",
+    "motorcycle": "bicycle",
+    "bicycle": "bicycle"
+  },
+  "fingerprint_rule": "SHA-256 of an array of [instance_token, category_name] pairs, sorted by instance_token, encoded as UTF-8 compact JSON without a terminating newline. The native expectation uses the exact source rule instance_{decimal actor id} and the converter category mapping. For later comparison resolve each converted row category_token against its own checked side category table.",
+  "limits": {
+    "max_single_label_bytes": 8192,
+    "max_total_label_bytes": 1048576,
+    "assessment": "Native files and actual small category tables only; no prediction cache or converted annotation payload read. This is neither CoverageClaim nor truth pairs. No visibility, physical geometry, valid prediction boxes or performance claim."
+  },
+  "sides": {
+    "ground": {
+      "native_label_directory": "datasets/griffin_50scenes_25m/griffin-release/vehicle-side/label",
+      "category_table": {
+        "path": "datasets/griffin_50scenes_25m/griffin-nuscenes/vehicle-side/v1.0-trainval/category.json",
+        "bytes": 356,
+        "sha256": "ad8544b072eec3d6f39924dfa4007f79a98dc5ceb792a4f68fc53b4aba6fccc5",
+        "token_to_name": {
+          "category_pedestrian": "pedestrian",
+          "category_car": "car",
+          "category_bicycle": "bicycle"
+        }
+      },
+      "target_converted_annotation": {
+        "path": "datasets/griffin_50scenes_25m/griffin-nuscenes/vehicle-side/v1.0-trainval/sample_annotation.json",
+        "sha256_from_roster": "6f6ca7217eb5c377178f99ae0018b8e89acde0cd4f3e69f902d4327cc03f6fd1",
+        "bytes_checked_this_round": false
+      },
+      "observed_native": {
+        "frames": 149,
+        "bytes": 252431,
+        "written_rows": 1354,
+        "empty_label_files": 0,
+        "rows_per_frame_min": 7,
+        "rows_per_frame_max": 11,
+        "frames_by_column_count": {
+          "12": 149
+        },
+        "rows_by_raw_type_lowercase": {
+          "car": 837,
+          "truck": 317,
+          "bus": 85,
+          "pedestrian": 115
+        },
+        "rows_by_expected_converted_category": {
+          "car": 1239,
+          "pedestrian": 115
+        }
+      }
+    },
+    "aerial": {
+      "native_label_directory": "datasets/griffin_50scenes_25m/griffin-release/drone-side/label",
+      "category_table": {
+        "path": "datasets/griffin_50scenes_25m/griffin-nuscenes/drone-side/v1.0-trainval/category.json",
+        "bytes": 356,
+        "sha256": "ad8544b072eec3d6f39924dfa4007f79a98dc5ceb792a4f68fc53b4aba6fccc5",
+        "token_to_name": {
+          "category_pedestrian": "pedestrian",
+          "category_car": "car",
+          "category_bicycle": "bicycle"
+        }
+      },
+      "target_converted_annotation": {
+        "path": "datasets/griffin_50scenes_25m/griffin-nuscenes/drone-side/v1.0-trainval/sample_annotation.json",
+        "sha256_from_roster": "f3a028756fdd6a4ef4d7ca30834a5d4ab14af9fbd2cc39a314d5edefac383284",
+        "bytes_checked_this_round": false
+      },
+      "observed_native": {
+        "frames": 149,
+        "bytes": 385397,
+        "written_rows": 2086,
+        "empty_label_files": 0,
+        "rows_per_frame_min": 11,
+        "rows_per_frame_max": 16,
+        "frames_by_column_count": {
+          "12": 149
+        },
+        "rows_by_raw_type_lowercase": {
+          "truck": 409,
+          "car": 890,
+          "bus": 516,
+          "pedestrian": 143,
+          "motorcycle": 128
+        },
+        "rows_by_expected_converted_category": {
+          "car": 1815,
+          "pedestrian": 143,
+          "bicycle": 128
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "native_frame_id": "011471",
+      "converted_sample_ref": "sample_1735723147100000",
+      "ground": {
+        "native_bytes": 2056,
+        "native_sha256": "2fae131faaf616c1bae6f5f95ce30810c1078e1cca5ed8ee9b4ce647962be671",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "b41b4145e60599704aba820ead605cc75b2de8caea635415bc5697de9ff01815"
+      },
+      "aerial": {
+        "native_bytes": 2041,
+        "native_sha256": "2045b513942b0bb33b3d29aca803c1714243f48bc56463a0c6cf9cc7f452b34c",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "7a64682d09aea167e99a3e866c32bc02ac9b38919dac7c79743d85cf413904d3"
+      }
+    },
+    {
+      "native_frame_id": "011472",
+      "converted_sample_ref": "sample_1735723147200000",
+      "ground": {
+        "native_bytes": 2040,
+        "native_sha256": "d1228fc217833cca2281edb802a2ef11cf1e9f4f2ab0943fec1a36a4f89c32b9",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "b41b4145e60599704aba820ead605cc75b2de8caea635415bc5697de9ff01815"
+      },
+      "aerial": {
+        "native_bytes": 2225,
+        "native_sha256": "b77d01c0f489d0b13bdd2c53d0acbba62523e6752764623a7bbd7f96cffc5d00",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "085d1a25d1dd5d52a9c1bf62013fe51e4ed1eae009f9adefaffe1b0563e8566d"
+      }
+    },
+    {
+      "native_frame_id": "011473",
+      "converted_sample_ref": "sample_1735723147300000",
+      "ground": {
+        "native_bytes": 2045,
+        "native_sha256": "791bd36608e689286af4e919369b50f266f191d6c7a7c12b5847d2232d8ca4f7",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "b41b4145e60599704aba820ead605cc75b2de8caea635415bc5697de9ff01815"
+      },
+      "aerial": {
+        "native_bytes": 2231,
+        "native_sha256": "186c0de8e78b3245ff0a7223d6ac7f1b3a926e6dc2d503e60a417232708be86a",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "085d1a25d1dd5d52a9c1bf62013fe51e4ed1eae009f9adefaffe1b0563e8566d"
+      }
+    },
+    {
+      "native_frame_id": "011474",
+      "converted_sample_ref": "sample_1735723147400000",
+      "ground": {
+        "native_bytes": 2052,
+        "native_sha256": "24b1c0141cd8fa5ee900f08d174c68628682122df5ff0c4bb228c586a7d60bb4",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "b41b4145e60599704aba820ead605cc75b2de8caea635415bc5697de9ff01815"
+      },
+      "aerial": {
+        "native_bytes": 2223,
+        "native_sha256": "e220f76fb0bfb5f36e43615d64c3b8a12d2c92d09ee0044545a74c7c9ffba3b0",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "085d1a25d1dd5d52a9c1bf62013fe51e4ed1eae009f9adefaffe1b0563e8566d"
+      }
+    },
+    {
+      "native_frame_id": "011475",
+      "converted_sample_ref": "sample_1735723147500000",
+      "ground": {
+        "native_bytes": 1871,
+        "native_sha256": "a9b09f083315bacf75a9c1d223206d979be91d91ff6136ee1d979576c747bd23",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "f788e1c0bdc95cf63260e6abe794a799fad8207853f1dfecf9a42bfc626a4ef4"
+      },
+      "aerial": {
+        "native_bytes": 2233,
+        "native_sha256": "2106f1a4ceb6d434ae258bf13d8095ef59b528c4f6717ae64dcc359aa0801169",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "085d1a25d1dd5d52a9c1bf62013fe51e4ed1eae009f9adefaffe1b0563e8566d"
+      }
+    },
+    {
+      "native_frame_id": "011476",
+      "converted_sample_ref": "sample_1735723147600000",
+      "ground": {
+        "native_bytes": 1860,
+        "native_sha256": "dbaa01b681003b160f81efb8f1f03524b5b52a11da3fdb43590a5e9537632cef",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "f788e1c0bdc95cf63260e6abe794a799fad8207853f1dfecf9a42bfc626a4ef4"
+      },
+      "aerial": {
+        "native_bytes": 2227,
+        "native_sha256": "a5a49a17576c6edf92e3c90d3ff6ee8bd39d51a7d4e7324e276892cbf36d1c46",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "085d1a25d1dd5d52a9c1bf62013fe51e4ed1eae009f9adefaffe1b0563e8566d"
+      }
+    },
+    {
+      "native_frame_id": "011477",
+      "converted_sample_ref": "sample_1735723147700000",
+      "ground": {
+        "native_bytes": 1853,
+        "native_sha256": "2e8ee753c89d13517175e93764a06d9756a4f355d2d9a870bd3769ab630664cf",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "f788e1c0bdc95cf63260e6abe794a799fad8207853f1dfecf9a42bfc626a4ef4"
+      },
+      "aerial": {
+        "native_bytes": 2402,
+        "native_sha256": "4b303c63995400b1135084e16b8aed4289a7b710903472a82231febbd233b57c",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011478",
+      "converted_sample_ref": "sample_1735723147800000",
+      "ground": {
+        "native_bytes": 1856,
+        "native_sha256": "821df1f88d9b2c5278441f7fdbb1d2ece81ca4007bf5057b61b7b40021f124d3",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "f788e1c0bdc95cf63260e6abe794a799fad8207853f1dfecf9a42bfc626a4ef4"
+      },
+      "aerial": {
+        "native_bytes": 2406,
+        "native_sha256": "1a1dc3d8dabb3106bfc1871167b524dc523e8b4b62a557a1e18629a86a36620c",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011479",
+      "converted_sample_ref": "sample_1735723147900000",
+      "ground": {
+        "native_bytes": 2038,
+        "native_sha256": "b839099ae9e6e3df2a0e9b70e71df028c3b407b168af268e0df4269b39d37537",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "39f576abacd96661abecbd674031b698997979c13a03819869c8cec2fbedb9c5"
+      },
+      "aerial": {
+        "native_bytes": 2408,
+        "native_sha256": "ce5296d1411a773e154c4f29c5486b60a80f6fd7534d0d291bd414a00375df1e",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011480",
+      "converted_sample_ref": "sample_1735723148000000",
+      "ground": {
+        "native_bytes": 1859,
+        "native_sha256": "909d76e353c1cb852c04f513b659120d0bec980b130b551d51b33d09938fa6a9",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2406,
+        "native_sha256": "e833d9f00ef46563e80a2ac1a16b768e22c4cc42f3390c0de54aa7548924b9d0",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011481",
+      "converted_sample_ref": "sample_1735723148100000",
+      "ground": {
+        "native_bytes": 1850,
+        "native_sha256": "de8afc6b209786927e6b7452c4f80554262fcb7fcb7993637d8cf1d516fc0a50",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2415,
+        "native_sha256": "70b77d0d822c01fb8ec925124c7f2dbecfce7955cec842649d72b54b89a3a2f6",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011482",
+      "converted_sample_ref": "sample_1735723148200000",
+      "ground": {
+        "native_bytes": 1855,
+        "native_sha256": "485e5f6c513b629c090e2d1b42bb36ba4f3e0ef0497aea87f3cc901119262e51",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2409,
+        "native_sha256": "9fe8f9881b8efd1f62c4a6463e76ecbafd70924da7a8d7c2b5ac135d1ec0949b",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011483",
+      "converted_sample_ref": "sample_1735723148300000",
+      "ground": {
+        "native_bytes": 1864,
+        "native_sha256": "07cfdf7c01c7c237a69bdc10c4c59af63de0d1c7bd4e92267e2adeb6e82e0743",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2396,
+        "native_sha256": "c14fb8040f9d607c4eeb089c36904f7079c49f90ee2a3fd0ebc0a3d94c727136",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011484",
+      "converted_sample_ref": "sample_1735723148400000",
+      "ground": {
+        "native_bytes": 1861,
+        "native_sha256": "e64dddaa4cfdf2c2db2fb48778b1993bb59300719a5a46b820bb81aff7eb6279",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2392,
+        "native_sha256": "aac28b22b6880eb759119adc80aef29b79dde64c974fac7c8ea9ac1626703a73",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011485",
+      "converted_sample_ref": "sample_1735723148500000",
+      "ground": {
+        "native_bytes": 1863,
+        "native_sha256": "e4f6c42015077e262a104c2659e75af7920b59d71babb27c08760d4ed2f00a06",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "706d2b0ea0af055f307dc9f80ad26afc1e72fce1fc6b3f16748df80d5148ab7c"
+      },
+      "aerial": {
+        "native_bytes": 2388,
+        "native_sha256": "00d6f08e23341999c2527873f851c1e1083a4fa3c886e8a2c3c9cb49b914fb64",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011486",
+      "converted_sample_ref": "sample_1735723148600000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "067cf6b27c38b3a52eb02ab5904aa90b8fdafdecb9ff8e92a5cdf1415b2de455",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2387,
+        "native_sha256": "47754e6644060186c46aed4a65933eb59ead66ff98321274d58b47121903f97a",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011487",
+      "converted_sample_ref": "sample_1735723148700000",
+      "ground": {
+        "native_bytes": 1655,
+        "native_sha256": "b1e90015f924b67a3451a3bd7819a8e9dc54c227712b217ce6aa212e5985e54e",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2388,
+        "native_sha256": "de109e16a6832b1514e38aac0b89e4a57f758b1ec5570972e1e19bfabe546bfb",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "341d60abf7c8834a311f2b04f0bfebe7080c9c427005e0641d4865d7c8839546"
+      }
+    },
+    {
+      "native_frame_id": "011488",
+      "converted_sample_ref": "sample_1735723148800000",
+      "ground": {
+        "native_bytes": 1674,
+        "native_sha256": "f8cee43561f3eea0fb2ec148b9b048d61e923f4982c8d66f73023a4eb62fad49",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2199,
+        "native_sha256": "8d71a97ce7a05caaf3f69036466f17b0cef8dc25929f05779e8b682c07e15a6b",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011489",
+      "converted_sample_ref": "sample_1735723148900000",
+      "ground": {
+        "native_bytes": 1675,
+        "native_sha256": "8dbafac66b7dd7646bf5e57eeca61ef338cdf5d8b9b442a266c3ddadaf01454f",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2201,
+        "native_sha256": "5a435a3b8be0379dec1560c2470b4e4066f116f8527a2f61a23cdd9f40753b91",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011490",
+      "converted_sample_ref": "sample_1735723149000000",
+      "ground": {
+        "native_bytes": 1865,
+        "native_sha256": "a9b85ad5d79353c01db7f0a2d98d9d1e38e272b99f330731d88eb5e651e84771",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "fbb6034430248e59fe08dd6c491afa9400ef42d2707ab1549f203ea98885d6e6"
+      },
+      "aerial": {
+        "native_bytes": 2196,
+        "native_sha256": "6a549c9066834ebaac2aa4cb2e7c38ffa883ae3ca6a10515d5587e69de847316",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011491",
+      "converted_sample_ref": "sample_1735723149100000",
+      "ground": {
+        "native_bytes": 1862,
+        "native_sha256": "95f579b2fb54598f28511ce671de02039130bd88d11dbf680a0878a1a88a691d",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "fbb6034430248e59fe08dd6c491afa9400ef42d2707ab1549f203ea98885d6e6"
+      },
+      "aerial": {
+        "native_bytes": 2201,
+        "native_sha256": "337bd58be32f570b5c0f54d2e96c27f06292c518d29ec733ca42bbc1d697a312",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011492",
+      "converted_sample_ref": "sample_1735723149200000",
+      "ground": {
+        "native_bytes": 1863,
+        "native_sha256": "1daf1e565fd3e5f8b0a37bb44b4a28c533e90402d62b91eb4a565e3f35a7c89e",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "fbb6034430248e59fe08dd6c491afa9400ef42d2707ab1549f203ea98885d6e6"
+      },
+      "aerial": {
+        "native_bytes": 2204,
+        "native_sha256": "6a2022ad18d164878e34fe9ef1c1817504df6e0da62b7aadc7136e5d11958f42",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011493",
+      "converted_sample_ref": "sample_1735723149300000",
+      "ground": {
+        "native_bytes": 1863,
+        "native_sha256": "40986b62b58a74fd3f8fb8ec987fc5eadc204bc58d4799f0f4ba27cde56dc23f",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "fbb6034430248e59fe08dd6c491afa9400ef42d2707ab1549f203ea98885d6e6"
+      },
+      "aerial": {
+        "native_bytes": 2194,
+        "native_sha256": "2236fe55855d6915b16e2d39caa0b14f35483ecc419e3ee95d4436bd28e8d349",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011494",
+      "converted_sample_ref": "sample_1735723149400000",
+      "ground": {
+        "native_bytes": 1866,
+        "native_sha256": "9e1de5de531a3460ca8dcd8021572cf27d84d7e7d30349174aca354f9b70649f",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "fbb6034430248e59fe08dd6c491afa9400ef42d2707ab1549f203ea98885d6e6"
+      },
+      "aerial": {
+        "native_bytes": 2214,
+        "native_sha256": "6b7b71b7e9ba844f9603ba18f00df4df6db9abb87f4733dafedb86aa7ccd3c0b",
+        "native_columns": 12,
+        "expected_annotation_count": 12,
+        "expected_instance_category_sha256": "46cb16465038df792c0d5e4cb2ef70545040456e6cbd0c1c66819c721d44fd13"
+      }
+    },
+    {
+      "native_frame_id": "011495",
+      "converted_sample_ref": "sample_1735723149500000",
+      "ground": {
+        "native_bytes": 1680,
+        "native_sha256": "8e7441c03f32905ac43e5c5ba1517848d08e3c2a38bcaad7226106a02af7ce06",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2393,
+        "native_sha256": "f836eee4d7b9709dbfe928100d4acdc3103c025f163a2b0d8f6267a17492055a",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011496",
+      "converted_sample_ref": "sample_1735723149600000",
+      "ground": {
+        "native_bytes": 1657,
+        "native_sha256": "6bbfeb132cd163b603c4174c59fd2211e0f43b7bba428c24f58bce53a60e12f2",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2395,
+        "native_sha256": "c2d13970c3177681859cce91924ed944aefe6447518aadc2d19965b7aa415f49",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011497",
+      "converted_sample_ref": "sample_1735723149700000",
+      "ground": {
+        "native_bytes": 1687,
+        "native_sha256": "c3847fc64002925d7f06cde0f793a5a7c16a687107c7b0a2d84eeccfff77bb43",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2398,
+        "native_sha256": "cd116c174e853ae66067b4b1a24587c8623b42a65eb751f376d9778d6e4c2001",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011498",
+      "converted_sample_ref": "sample_1735723149800000",
+      "ground": {
+        "native_bytes": 1678,
+        "native_sha256": "b85c4ece42601facdd0dea415eae7fb74e9e90fe4487bce786392c82e26fcf98",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2379,
+        "native_sha256": "8ab68c822b019a73a814dd0d477e23ccbb6aa97a86b10871ba0d693c23abed81",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011499",
+      "converted_sample_ref": "sample_1735723149900000",
+      "ground": {
+        "native_bytes": 1659,
+        "native_sha256": "9a4ea0a8a89b28f981c90aa15a11f8d1f44c0675f4c23dcd597f9f70ccf7769e",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2389,
+        "native_sha256": "72bdeb99ceec9904bb876e1874e8159cb145d86028f7b6c71ac5c8fe224de410",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011500",
+      "converted_sample_ref": "sample_1735723150000000",
+      "ground": {
+        "native_bytes": 1681,
+        "native_sha256": "b37b9bbd7b17b8ace3e78823d03ee0d6e751fb500d73d2d7bff3b29c1ceb9d7f",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2393,
+        "native_sha256": "5930121cdde3a402b64269e07f52fb308f4a90bfe798836bf94ca4e4ddb05cc4",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "34faadd77ac0533de40f676e3aa950a56aa10808d50008aa1845b6445bc64c74"
+      }
+    },
+    {
+      "native_frame_id": "011501",
+      "converted_sample_ref": "sample_1735723150100000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "c7a4a25c4c5097d6a94fbab30da993be89485bc030de4ac4c291bced06c57470",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2570,
+        "native_sha256": "8cdb584a6632b5a7d0264db393264f739979998a6ae78c4e8ea46a812f49f79e",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "f2c84d455b12056b0f4ddd5fb64a40f81e99ed7a57e1bc957c8c28addeca69e6"
+      }
+    },
+    {
+      "native_frame_id": "011502",
+      "converted_sample_ref": "sample_1735723150200000",
+      "ground": {
+        "native_bytes": 1680,
+        "native_sha256": "9a93b4338173c2b0e85da80dec158703ebcf28bd822610ac0919de312d10c777",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2581,
+        "native_sha256": "9eaa87837612939651b0861c13ebe54101cd7f87bcc3037a5f27805c69421593",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "f2c84d455b12056b0f4ddd5fb64a40f81e99ed7a57e1bc957c8c28addeca69e6"
+      }
+    },
+    {
+      "native_frame_id": "011503",
+      "converted_sample_ref": "sample_1735723150300000",
+      "ground": {
+        "native_bytes": 1675,
+        "native_sha256": "a347a760d238167d70abf4338acbb8fb57ddd446d097927da63bb7a634110317",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "143385ab2e62c2bdf69f47bfb87d6b80c07e23a0144285fc165aacc8e95c7a92"
+      },
+      "aerial": {
+        "native_bytes": 2577,
+        "native_sha256": "ba8354af39a1acabf908e439c87cb95b89d0cce72b91e7755fb0ca84abeaa71b",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "f2c84d455b12056b0f4ddd5fb64a40f81e99ed7a57e1bc957c8c28addeca69e6"
+      }
+    },
+    {
+      "native_frame_id": "011504",
+      "converted_sample_ref": "sample_1735723150400000",
+      "ground": {
+        "native_bytes": 1865,
+        "native_sha256": "8b6cbdc414d61c8fbaf125a2a938e4274eff461a4fc85029b9b3b5503bcb928d",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2390,
+        "native_sha256": "5b214fb36cca17a1fefff0b1eda0ef74b13b75ba035dce3783122f5f1595fd42",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "94c46cfc46288e171e2dbc67b4ab8cb5d972a2b3a80471bd6264fc7509037134"
+      }
+    },
+    {
+      "native_frame_id": "011505",
+      "converted_sample_ref": "sample_1735723150500000",
+      "ground": {
+        "native_bytes": 1869,
+        "native_sha256": "39e2441213e031a972604347c93804bac6c7668d58e10365652e9cacadc7dfdf",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2394,
+        "native_sha256": "a2a4a28094f3908256ad1898e5616a1f50c0b2b9aa2659e8bbfd789bfb52c1e0",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "94c46cfc46288e171e2dbc67b4ab8cb5d972a2b3a80471bd6264fc7509037134"
+      }
+    },
+    {
+      "native_frame_id": "011506",
+      "converted_sample_ref": "sample_1735723150600000",
+      "ground": {
+        "native_bytes": 1867,
+        "native_sha256": "b3aa5f6b1f3963b0b78b2814eada846813b85bb14536bd4c82e11f547ac490f7",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2394,
+        "native_sha256": "1aa06536d7fae97d94666c8c3b638d6c694763622408193ed87bb39e13aded37",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "94c46cfc46288e171e2dbc67b4ab8cb5d972a2b3a80471bd6264fc7509037134"
+      }
+    },
+    {
+      "native_frame_id": "011507",
+      "converted_sample_ref": "sample_1735723150700000",
+      "ground": {
+        "native_bytes": 2050,
+        "native_sha256": "ff3fe212d141cd169d390a52415a7ff52775495c099a3ae3d100923e0d2bca68",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "12ba89a70c79fd0fc814e58f20313414f5b96bd27ff2a426f64c5009ce2c3987"
+      },
+      "aerial": {
+        "native_bytes": 2392,
+        "native_sha256": "37d472023095ddc62fbfd4732efbc3433a1cbafeb20405d6c486880efa8ce485",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "94c46cfc46288e171e2dbc67b4ab8cb5d972a2b3a80471bd6264fc7509037134"
+      }
+    },
+    {
+      "native_frame_id": "011508",
+      "converted_sample_ref": "sample_1735723150800000",
+      "ground": {
+        "native_bytes": 2045,
+        "native_sha256": "ca693e77aed3a5de38ad47aa96d153a3ac484c8d9b9a2078a0121165adf3e20d",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "12ba89a70c79fd0fc814e58f20313414f5b96bd27ff2a426f64c5009ce2c3987"
+      },
+      "aerial": {
+        "native_bytes": 2396,
+        "native_sha256": "d7f5e21992eca0ef15891fd92375211f33582b26e95e4318bddb28213b649c5b",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "94c46cfc46288e171e2dbc67b4ab8cb5d972a2b3a80471bd6264fc7509037134"
+      }
+    },
+    {
+      "native_frame_id": "011509",
+      "converted_sample_ref": "sample_1735723150900000",
+      "ground": {
+        "native_bytes": 2046,
+        "native_sha256": "7677d53d816d9bd78710cf498afa88ae49b750ede6b73876393c3b95c10cefc1",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "12ba89a70c79fd0fc814e58f20313414f5b96bd27ff2a426f64c5009ce2c3987"
+      },
+      "aerial": {
+        "native_bytes": 2574,
+        "native_sha256": "ff22186d054943ca894a6ac558ea868699cf2327404a7c7cfcec7bdeec2644b3",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011510",
+      "converted_sample_ref": "sample_1735723151000000",
+      "ground": {
+        "native_bytes": 2057,
+        "native_sha256": "9749f8b29f5e18f399238b1dae191c308228940b9029270560d23c6d01e5d7ab",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "12ba89a70c79fd0fc814e58f20313414f5b96bd27ff2a426f64c5009ce2c3987"
+      },
+      "aerial": {
+        "native_bytes": 2581,
+        "native_sha256": "b773ae7c13a5751b3b150720759d2fa27e0580a970d16791a8966e5ffd793a02",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011511",
+      "converted_sample_ref": "sample_1735723151100000",
+      "ground": {
+        "native_bytes": 1852,
+        "native_sha256": "d72179a6567a1d9c35a776caa8d8cd5ac0b3c1fbc70dca0d7c09b1c78413a26a",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "71d36e07dbb0c9c8f28484fcda6e43e1a6d39e8c05f31dbc5921e8e01301c8b5"
+      },
+      "aerial": {
+        "native_bytes": 2580,
+        "native_sha256": "3e3182badb86139408928c832d7da5e3941fbb7c2b6fb2abfbb3f3779938df4f",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011512",
+      "converted_sample_ref": "sample_1735723151200000",
+      "ground": {
+        "native_bytes": 1860,
+        "native_sha256": "a86cd5bbbc14d6725d72d065c21782973c0d9a2fd90a1b3e9face60cc3fd57cf",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "71d36e07dbb0c9c8f28484fcda6e43e1a6d39e8c05f31dbc5921e8e01301c8b5"
+      },
+      "aerial": {
+        "native_bytes": 2587,
+        "native_sha256": "36b66f46469effa88de15bf8135c8500b07b80444a92602f69cb8c33b3cc8a51",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011513",
+      "converted_sample_ref": "sample_1735723151300000",
+      "ground": {
+        "native_bytes": 2058,
+        "native_sha256": "0bb68a1e8832bcf59d62fa582960382da9499e0083223f0ffbc1da61055b6153",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "12ba89a70c79fd0fc814e58f20313414f5b96bd27ff2a426f64c5009ce2c3987"
+      },
+      "aerial": {
+        "native_bytes": 2577,
+        "native_sha256": "4df6761b6035c479943e742e6c29c45f12514552ad17b21ba5864c5e9dfafea9",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011514",
+      "converted_sample_ref": "sample_1735723151400000",
+      "ground": {
+        "native_bytes": 1860,
+        "native_sha256": "4e6ac6f89064e78e3c38f2744ae13e61f80a0abe7b567dae0e97668b25f591c8",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2587,
+        "native_sha256": "dbd7295b1fc6248a097720d4f85053c95668643db4cb0c4820dc8bb2f8595a90",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011515",
+      "converted_sample_ref": "sample_1735723151500000",
+      "ground": {
+        "native_bytes": 1863,
+        "native_sha256": "e130ab5e1c1ac307f8a37dd83beb7bcc4dae1b284fb2ddf5d4d8bc1bb99af45d",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2591,
+        "native_sha256": "072274aec0c7c633e6b3607da642ba1a65abf801672d03fdc5629dbd70da505f",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011516",
+      "converted_sample_ref": "sample_1735723151600000",
+      "ground": {
+        "native_bytes": 1856,
+        "native_sha256": "6316e77d9429217aacb7bd28af58e3816034f6284c7163558821aea94491d002",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2583,
+        "native_sha256": "e9fb2fca47fdfb2c5dd6d641537ac4bed005938d0c4957bf0566737793f8e61a",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "a176d9a77460e0f8cca2c217635e2df75c95bfc0d7314fa0ae6cec026a87b002"
+      }
+    },
+    {
+      "native_frame_id": "011517",
+      "converted_sample_ref": "sample_1735723151700000",
+      "ground": {
+        "native_bytes": 1855,
+        "native_sha256": "083e4569cdb4c4cbc7fe876cb11da1a7e16f232df4f6744050ee391d77370142",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2775,
+        "native_sha256": "be579fcf9b771acdbfbef33c9d7923596044b3dcb5dc66f7ce2280e2609abc83",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011518",
+      "converted_sample_ref": "sample_1735723151800000",
+      "ground": {
+        "native_bytes": 1854,
+        "native_sha256": "870ea16e085d538572b4defa8f979f32b0e7078535068895bba2a061284796c0",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "d99fb4b8ef0c82a77af62437a4e25977e80aa211958f21bc86224e46692c6367"
+      },
+      "aerial": {
+        "native_bytes": 2772,
+        "native_sha256": "5acb4f455e3893042f31ce43bf4c2a8dcc9bce069250135d9c03c028a6a0c999",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011519",
+      "converted_sample_ref": "sample_1735723151900000",
+      "ground": {
+        "native_bytes": 1670,
+        "native_sha256": "96714d171fcebf2cc70a2ac67b209ad1089b0e9fbb6f801fc9250412d0ae93aa",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2780,
+        "native_sha256": "808b3741e10b016ec2d3a48d3ad7097efe2295321150d4c4393e773f4d0c1a56",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011520",
+      "converted_sample_ref": "sample_1735723152000000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "88ac08bb8434920c519e19ce6ef355f820ee98fbab0ffc0ff84d9bd1b6c079db",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2779,
+        "native_sha256": "5e125b15f1c7ade6ee7488767573ad964368a37a838013d4fa0a30926034cbc9",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011521",
+      "converted_sample_ref": "sample_1735723152100000",
+      "ground": {
+        "native_bytes": 1652,
+        "native_sha256": "a93c34b84b96dd287cd228ef796b254babc034461e27bc2dcbea3192a3664c3a",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2777,
+        "native_sha256": "5dac2d3eb640ae013d6892fb1d2b69c36c07a2a96323dcda4e47bf3e894242cb",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011522",
+      "converted_sample_ref": "sample_1735723152200000",
+      "ground": {
+        "native_bytes": 1679,
+        "native_sha256": "06fe1e0a1536bfa9a392979280dc1b3f3241fd75b48a528f9cfc888adbeaae28",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2771,
+        "native_sha256": "5e0c2e46c4d19f7684e2157c64ffb8caedc6159a9e2696a1209746d479ca2c7d",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011523",
+      "converted_sample_ref": "sample_1735723152300000",
+      "ground": {
+        "native_bytes": 1675,
+        "native_sha256": "d625e5761531742e7ae4e131fb2013a6175960caa124f306e5224ae3999e7834",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2768,
+        "native_sha256": "0a3929593deb0705da73663ca83dd9599a9d61116e4cd868bf2a519e64ed27ca",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011524",
+      "converted_sample_ref": "sample_1735723152400000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "6896b4b22db50eef8deaa75d12e4cecbc0c18a3d99cc2f59751be1682516c968",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2762,
+        "native_sha256": "fbc02530938bba110f840cc84846e73faf9ab2d1736cb94dc0432dedae8ad065",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "e9b216069805567eacfe01c17ac955bbe25fafe7d03d6d412f3093fa920f12d4"
+      }
+    },
+    {
+      "native_frame_id": "011525",
+      "converted_sample_ref": "sample_1735723152500000",
+      "ground": {
+        "native_bytes": 1676,
+        "native_sha256": "351a61de3a7b5c392930022e9e470f8f0edcdedcb234db49454ea5a487573b91",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2573,
+        "native_sha256": "eab250c0255ed9c946a60bd62750fcb8ce6b9d8b4d0a4796a83e300c758126b7",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011526",
+      "converted_sample_ref": "sample_1735723152600000",
+      "ground": {
+        "native_bytes": 1647,
+        "native_sha256": "9e7111c49fdfe39f97b6f7a876db1c41702e4985564da9e92f791e4428a80d22",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2573,
+        "native_sha256": "a344300df5d83ce9b0e238ba1cdb5c48a3b6aee79a2d48b96eab9047794c64a8",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011527",
+      "converted_sample_ref": "sample_1735723152700000",
+      "ground": {
+        "native_bytes": 1684,
+        "native_sha256": "c170d4264f109dc39104e3bbae185823c18addf4b1da1cbf3da73a5a7eeb26c1",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2569,
+        "native_sha256": "94bda6351108e5e4bf47aac8f634a1f48eed8d19ae88c7305483d18983e787c9",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011528",
+      "converted_sample_ref": "sample_1735723152800000",
+      "ground": {
+        "native_bytes": 1678,
+        "native_sha256": "0b9d51c64b1f2de856caeb65ce28954709c90926383416de1c0179cf18695eb5",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2578,
+        "native_sha256": "b80b17a34a672f5a67ea4b13974677127e4e95a8e8a710dd44d413dfaf217307",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011529",
+      "converted_sample_ref": "sample_1735723152900000",
+      "ground": {
+        "native_bytes": 1681,
+        "native_sha256": "6310f81519ad226c0b78415e83bf014647430641f14801e7a91cef68a0f878d1",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2583,
+        "native_sha256": "f90f4e6553436e1a8c4786bb4188fbbf08fa24e69168678b18b86005ab918a34",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011530",
+      "converted_sample_ref": "sample_1735723153000000",
+      "ground": {
+        "native_bytes": 1679,
+        "native_sha256": "80817e355d415995bbf47020e7f470404ab82e84a143c400e5dac1be7279962a",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "d6e8a32b304d2a5fda8caa6c67d47f27da50bb71ded596b31081a7146f766ef0"
+      },
+      "aerial": {
+        "native_bytes": 2389,
+        "native_sha256": "f334533df4fbff6f4baab3f26880a80836b36ac0d8a503ea1eda8aac01ce6646",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "3ee898cf66306db61e2974ac5e3ac8f81fd4bb7588b6e6753f3b4dc88dcee1dc"
+      }
+    },
+    {
+      "native_frame_id": "011531",
+      "converted_sample_ref": "sample_1735723153100000",
+      "ground": {
+        "native_bytes": 1495,
+        "native_sha256": "4da0f41aa8bf84e6a418a10d657aa52fc5bda2f25c6306e3dbb704db26a87c5b",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "1475b9df52b96582b55a5cc6c0a7f4b2a1c0fc2da4d162759446efaaad816ec0"
+      },
+      "aerial": {
+        "native_bytes": 2387,
+        "native_sha256": "f7b86c703850faeba5963caf6094cde47cb51bb43b425f8d86da1c5cfac8e67d",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "3ee898cf66306db61e2974ac5e3ac8f81fd4bb7588b6e6753f3b4dc88dcee1dc"
+      }
+    },
+    {
+      "native_frame_id": "011532",
+      "converted_sample_ref": "sample_1735723153200000",
+      "ground": {
+        "native_bytes": 1496,
+        "native_sha256": "5c8e06ede1f2fd044f684237a3b9f2e59233db787ca12fb62037190042e975c2",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "1475b9df52b96582b55a5cc6c0a7f4b2a1c0fc2da4d162759446efaaad816ec0"
+      },
+      "aerial": {
+        "native_bytes": 2382,
+        "native_sha256": "0480622e8bc1a30c1f41b8c2b3cf345c632eb2fbbad1a40d3a16b7de473f1baf",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "3ee898cf66306db61e2974ac5e3ac8f81fd4bb7588b6e6753f3b4dc88dcee1dc"
+      }
+    },
+    {
+      "native_frame_id": "011533",
+      "converted_sample_ref": "sample_1735723153300000",
+      "ground": {
+        "native_bytes": 1679,
+        "native_sha256": "87db7a9952177bfbe8d7d9d649c687d863bd4f1fbe522edc7bea04485bffa184",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2579,
+        "native_sha256": "147a1ffcbba2d91a84345a084317bb140a4fb59095fff44fa2f6e02b7637735f",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011534",
+      "converted_sample_ref": "sample_1735723153400000",
+      "ground": {
+        "native_bytes": 1678,
+        "native_sha256": "465c3dba150ee910af61b027d0547ee323ed69eb8693661e16ef155297a20770",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2576,
+        "native_sha256": "e9ad216bac30f8b0b48d3f650f1f945a20f30217ea3c185ca0b7e357f1459bb5",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011535",
+      "converted_sample_ref": "sample_1735723153500000",
+      "ground": {
+        "native_bytes": 1677,
+        "native_sha256": "ca2ac5859ca95b28ac4e20627e798761e20fa6bc33075fb5b00977186bbed841",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2583,
+        "native_sha256": "16e50e46d3f911473c005f52421b048049dfadf802609b8963b0a99d76c7c033",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011536",
+      "converted_sample_ref": "sample_1735723153600000",
+      "ground": {
+        "native_bytes": 1683,
+        "native_sha256": "d99e121a3a033591a2abf5a322722cc57c746705f9ca7d2d513ecf8424411ab7",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2581,
+        "native_sha256": "7fbb20584df61f6438474185a5282159a109fcd2f5a714f724729f3e2998c812",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011537",
+      "converted_sample_ref": "sample_1735723153700000",
+      "ground": {
+        "native_bytes": 1681,
+        "native_sha256": "78b79ed7c9393beb18cdea48050e8af9cbc57c82dbcfd233d23c527a94b89696",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2575,
+        "native_sha256": "4b81ad56c1f0e3e8b181ea53f153b28a13d6e065e91052e0c706b110d148dd4b",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011538",
+      "converted_sample_ref": "sample_1735723153800000",
+      "ground": {
+        "native_bytes": 1683,
+        "native_sha256": "6a3360c6be5796f689346fcf4098e69b5343c0d9d069842479765212b5625410",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2561,
+        "native_sha256": "416ed48c32dfc4cbb8f7109a159fb559ef39961c6437fa2d0ad2d6eaf89910cd",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011539",
+      "converted_sample_ref": "sample_1735723153900000",
+      "ground": {
+        "native_bytes": 1679,
+        "native_sha256": "a5856637f74d7ccd65737d2dc96b980fc529c2604ae5a19f85401cfa7aed1788",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2560,
+        "native_sha256": "0a03a6c6c0c183a1db7e24e2d2be9e800e3bb3a0f22582a1b78b7cc681ff52ae",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011540",
+      "converted_sample_ref": "sample_1735723154000000",
+      "ground": {
+        "native_bytes": 1685,
+        "native_sha256": "ccb4ebba1053fc69095995445771d161c8c674234e0d8f98b2c3a760fafefaea",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2563,
+        "native_sha256": "96515f00aec5328a11d51409b7a0d2236e973cadad49c0b2b3a1f2bf6c3a5bd2",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011541",
+      "converted_sample_ref": "sample_1735723154100000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "43d4283894a45bff11ca3f7599c3b611eeded500c5919e7247c671c12066db70",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2575,
+        "native_sha256": "7dcf10a6904f7c17d0e0110f5369aa8636d1191a802ce4414f494ad9d6a3a7dd",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011542",
+      "converted_sample_ref": "sample_1735723154200000",
+      "ground": {
+        "native_bytes": 1685,
+        "native_sha256": "b74e81cc826768038512cc2ed25d8590eefb67bde2e9ed2a2344c05d0cf31ccf",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "e6b9ef715d9286a5772df817a94630d6be1e9397141513ee0641d0c26ef4a447"
+      },
+      "aerial": {
+        "native_bytes": 2592,
+        "native_sha256": "4eaec6d4ba89f60667a7402c5cf856986d97690888b7805860769fc3a4e31466",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011543",
+      "converted_sample_ref": "sample_1735723154300000",
+      "ground": {
+        "native_bytes": 1877,
+        "native_sha256": "b4f6e8ea42f4c78cf26f7e2de98defdf380882ae99075b9ad074388c4b21ba4d",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2601,
+        "native_sha256": "c25eaf18399876fe91fafefe86efa0ba8a7d449f9df9110d0a45141ba88740d1",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011544",
+      "converted_sample_ref": "sample_1735723154400000",
+      "ground": {
+        "native_bytes": 1871,
+        "native_sha256": "4281255c4b06e94d4fcb2a74f7856829a5c7b4a33039e417ae250ae7ae3cfb84",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2596,
+        "native_sha256": "62036215e47e642c96094ed233250d3cc288fe1b4f3e5da211277b71163afdfe",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011545",
+      "converted_sample_ref": "sample_1735723154500000",
+      "ground": {
+        "native_bytes": 1876,
+        "native_sha256": "4932b6ee8ee6a433f18fa5349478bd57b370fd88af94795d30c39df52ec23ec1",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2590,
+        "native_sha256": "718dff8608bf2b405855b90de9dafc213a030503b7bff8de71f9479c70d30856",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "5a53fa4e17413045b042ac206fd91bc5808bdb37ee46aea3e24625e547bd3295"
+      }
+    },
+    {
+      "native_frame_id": "011546",
+      "converted_sample_ref": "sample_1735723154600000",
+      "ground": {
+        "native_bytes": 1881,
+        "native_sha256": "e807b072f9d853d7e14d8f4c6c3842bcdbd1f077b19a14dbf1421694116ed843",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2777,
+        "native_sha256": "8c865c1b5f4f5165b6f7638a2ac1dd3d01206960c2222ac29fc65f29c8d93847",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011547",
+      "converted_sample_ref": "sample_1735723154700000",
+      "ground": {
+        "native_bytes": 1880,
+        "native_sha256": "55df18df267d9212ae6c0427bdd88ea2c144e00dbd4847cf3a38df028d781c94",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2778,
+        "native_sha256": "cda7fc6ec5d7f209d28152fb0ae63e1ee9d8d593b54eb58e19b43bdb3ea8a68f",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011548",
+      "converted_sample_ref": "sample_1735723154800000",
+      "ground": {
+        "native_bytes": 1880,
+        "native_sha256": "fa9e70623140c29c05be82f9ea8e7d635d6612490297a489c9012cd85d75b9d0",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2771,
+        "native_sha256": "e515623ff0152e63b88f90b0fe7a7dccb31bccf87da8dff84561879f24a3833f",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011549",
+      "converted_sample_ref": "sample_1735723154900000",
+      "ground": {
+        "native_bytes": 1877,
+        "native_sha256": "e2b35092618177ecba24c776b7d3dbe0db3f7c72d7627b04cc233a51ce783e26",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2763,
+        "native_sha256": "943b2e23c9bf97c221469e36e39f9d64649dfd686fc442c0bcc69dd4a5e57a8f",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011550",
+      "converted_sample_ref": "sample_1735723155000000",
+      "ground": {
+        "native_bytes": 1878,
+        "native_sha256": "ccb5cfaa19da6b74b081a19e60f674233739c2224b39900b20f6aa6bf2515c76",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "0044ff187d804d83a8f536fe2cc70e467a3281e59915c7e5f2ceabad0a2aeda9"
+      },
+      "aerial": {
+        "native_bytes": 2761,
+        "native_sha256": "7a1454b1d409a2e31d94efea67884576df920e55d84ecc4e33fd06f4411f456f",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011551",
+      "converted_sample_ref": "sample_1735723155100000",
+      "ground": {
+        "native_bytes": 2060,
+        "native_sha256": "e22a84d3cefa2f43d7ffc2f2396add47df8e40cace55d4251c8b2235442d6ed2",
+        "native_columns": 12,
+        "expected_annotation_count": 11,
+        "expected_instance_category_sha256": "5633d20ebd14ffa8e659725c9382d190f375bc466a881e2849e4927b39c26dc5"
+      },
+      "aerial": {
+        "native_bytes": 2765,
+        "native_sha256": "77ad77cde1f49b33f81fb04162117a8f1b9f80b420751ecc89473dfbf670616b",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "cd3a738d31da6ecd71ca206707f2837df171d4e7d5e223180f94d881d8bc4582"
+      }
+    },
+    {
+      "native_frame_id": "011552",
+      "converted_sample_ref": "sample_1735723155200000",
+      "ground": {
+        "native_bytes": 1867,
+        "native_sha256": "2977d0b3317203475779f1c38e85246492936ab113fded540d90f76df4e07e62",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2574,
+        "native_sha256": "94bc7575c73cabb58602483a056512ce083e4c232c1952c7f6b3128500d7e23b",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011553",
+      "converted_sample_ref": "sample_1735723155300000",
+      "ground": {
+        "native_bytes": 1865,
+        "native_sha256": "428b40a76fcf85b3f8f186af4478430f06e5eb0c0d5872fc17e0db8c50ef7e53",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2573,
+        "native_sha256": "2eff5a6e0f93af58a3393d6427b07a5ccfaef3f8d67317d2bbd524a4a314a0cf",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011554",
+      "converted_sample_ref": "sample_1735723155400000",
+      "ground": {
+        "native_bytes": 1867,
+        "native_sha256": "e9e83ea8d605108a6823c47bdc5a620523883dcc886aaf732889e80f4a30909f",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2569,
+        "native_sha256": "e8f7a3c06c72095eaa144a1de63851c2084715e4a41fca5c1ebc96b9e9dca7ab",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011555",
+      "converted_sample_ref": "sample_1735723155500000",
+      "ground": {
+        "native_bytes": 1866,
+        "native_sha256": "8deb356a6665ce2e3037a9cb4ecbcecfaa3c70ce8b3c3a7dea85563257feaf27",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2574,
+        "native_sha256": "ae8400e9a53c97dbcb33b0b5112e489944222733a2abe633b863e09961db9208",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011556",
+      "converted_sample_ref": "sample_1735723155600000",
+      "ground": {
+        "native_bytes": 1865,
+        "native_sha256": "55243380017c54de4198ceda812a62b498121167b998b5d5822df3243e60f53c",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2578,
+        "native_sha256": "1865d512d61258e11d2fce8f2bc965da617649b9b712921f8565f0ce343e278f",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011557",
+      "converted_sample_ref": "sample_1735723155700000",
+      "ground": {
+        "native_bytes": 1869,
+        "native_sha256": "2c380bf3453b67840caae338ea280fed30141b6a8479a4802699ff5bc834e0b6",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2579,
+        "native_sha256": "e61ad3367e84809529b3792efa64b772379c2f5efd05b6747d233ee2b565cbf6",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011558",
+      "converted_sample_ref": "sample_1735723155800000",
+      "ground": {
+        "native_bytes": 1867,
+        "native_sha256": "a771cdbfb7594e428f8355093a656c2c8fdfebce62afc7f236b312b07f500bf9",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2758,
+        "native_sha256": "b405947ccb3fe5f750beb6020de33571e15161d17a37d2ed32bad8b2e30af51e",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "445f105372eb66aa595bc79cbe9dd8e91476340167fbbf13ebb9d207c6a83db3"
+      }
+    },
+    {
+      "native_frame_id": "011559",
+      "converted_sample_ref": "sample_1735723155900000",
+      "ground": {
+        "native_bytes": 1868,
+        "native_sha256": "d8b1a62cef8b0a97fb525e3d034bb6149c0031c1eb2bd505f80edb53aec7cdb6",
+        "native_columns": 12,
+        "expected_annotation_count": 10,
+        "expected_instance_category_sha256": "9f3de29240a7c5d1a34fcd0977894a77c6e66a755509107ed9a7b0059e1258bc"
+      },
+      "aerial": {
+        "native_bytes": 2769,
+        "native_sha256": "e9f35b1eda3bf855f971b269fd4f140d9803600b2472265a0f6279b7ad9726dd",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "445f105372eb66aa595bc79cbe9dd8e91476340167fbbf13ebb9d207c6a83db3"
+      }
+    },
+    {
+      "native_frame_id": "011560",
+      "converted_sample_ref": "sample_1735723156000000",
+      "ground": {
+        "native_bytes": 1674,
+        "native_sha256": "d914c5b3aefc65e4594856b103da3265d37c7f500cbea2544f6a075d2f60a62e",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2760,
+        "native_sha256": "3a89a50575dc6a2c0ed3baf76e2934ed9e1f2b77c573026b1ac041665fcc1698",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "445f105372eb66aa595bc79cbe9dd8e91476340167fbbf13ebb9d207c6a83db3"
+      }
+    },
+    {
+      "native_frame_id": "011561",
+      "converted_sample_ref": "sample_1735723156100000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "51d782eae587d7c89190bd2e45217752f519a4342976e6156acc4d3411aaf0f2",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2767,
+        "native_sha256": "812715cf35dd533254ae6174e5c7bbad0123784c076bb89f9dc2885fd3aa3895",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "445f105372eb66aa595bc79cbe9dd8e91476340167fbbf13ebb9d207c6a83db3"
+      }
+    },
+    {
+      "native_frame_id": "011562",
+      "converted_sample_ref": "sample_1735723156200000",
+      "ground": {
+        "native_bytes": 1493,
+        "native_sha256": "9154b1ba13bb39f8e462303f56b398806465835b44b37f0bd98f154b05dea7ab",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2584,
+        "native_sha256": "a87b3eda3d78647957b765b5947ac9d12ec8ea8f2128803c305f97b147fdf0e5",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011563",
+      "converted_sample_ref": "sample_1735723156300000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "2016ef7afe63815fd49f944127f4e7353f5b4ee1e22d7b4b223d14e6f136b71a",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2597,
+        "native_sha256": "9ce8bc1685917ef6dbe7a1fb99c6744eed5e4fd2be569f866705ebe3ec6f41ed",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011564",
+      "converted_sample_ref": "sample_1735723156400000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "f30f8b23526fc141ee1be544de4686f293165d561d1190d548f68312f42f2e33",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2596,
+        "native_sha256": "a5b4da660f591be4508f7f9acca2d76747f234e7fcfc49f1068cbd3ed445735b",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011565",
+      "converted_sample_ref": "sample_1735723156500000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "129a8d9318adbdda57b9815616c80f695f85f77eb4a42dab4c3efecde0c580bb",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2587,
+        "native_sha256": "69845cfcf7788519db17cb82fe171a522b753c430bb3dcc1f9b5768f29ae8143",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011566",
+      "converted_sample_ref": "sample_1735723156600000",
+      "ground": {
+        "native_bytes": 1489,
+        "native_sha256": "f30d31f2d0112eca6529ae20ea1fab50bfd6542acceff23dde0f7a4c8b3350ab",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2582,
+        "native_sha256": "b6e3f40d76644aeea4dae96d74473d2fc50a7c94c97d46c98791a6974f8e5451",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011567",
+      "converted_sample_ref": "sample_1735723156700000",
+      "ground": {
+        "native_bytes": 1311,
+        "native_sha256": "e85655efd25dd295b25091f01f5112c5fa0fe4956d242faa5efd29de1c543839",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2580,
+        "native_sha256": "304b01fdf55a7bbde55cd59e53e6cd6a287e7e046c602690eb936d2a4c204f06",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "8d781d1a3cc7873cf2f7a2f592572208a89133f2c08d91c5666b7c4cb37a3b6c"
+      }
+    },
+    {
+      "native_frame_id": "011568",
+      "converted_sample_ref": "sample_1735723156800000",
+      "ground": {
+        "native_bytes": 1307,
+        "native_sha256": "b6abaf8062a2cde28266509e92fcdd55296af7d02fbd0a4b511c495251f59756",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2406,
+        "native_sha256": "996dd4a712a96407ec524ea62a43b3b368b2737cb004ec676ab114508e13ed3d",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "4ca33fedd90f262cba6b8343072dc88142ac21b95c948cb22ea10781d8eafea6"
+      }
+    },
+    {
+      "native_frame_id": "011569",
+      "converted_sample_ref": "sample_1735723156900000",
+      "ground": {
+        "native_bytes": 1308,
+        "native_sha256": "ec354323ca70a6f09c6553a9681befa85af53e4194e62eb4e024e75a473f2a53",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2397,
+        "native_sha256": "c68f02d3d2bd9b03a3348d3c34f9df49cf4b97f421a55b7b33ad256fecf06412",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "4ca33fedd90f262cba6b8343072dc88142ac21b95c948cb22ea10781d8eafea6"
+      }
+    },
+    {
+      "native_frame_id": "011570",
+      "converted_sample_ref": "sample_1735723157000000",
+      "ground": {
+        "native_bytes": 1309,
+        "native_sha256": "d80bef858f17c828cfd69f17a8b5edb88a1f743298e1364ae47680a56869f25a",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2403,
+        "native_sha256": "ab02a9e6d91fc6c8592441a6da48dc101483869536ca6d269bfee2cb4ef7b87b",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "4ca33fedd90f262cba6b8343072dc88142ac21b95c948cb22ea10781d8eafea6"
+      }
+    },
+    {
+      "native_frame_id": "011571",
+      "converted_sample_ref": "sample_1735723157100000",
+      "ground": {
+        "native_bytes": 1310,
+        "native_sha256": "2a6c7ebfbdb95757e70e40c97092432057e314923ea03127d0daf0d28c4eb11e",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2582,
+        "native_sha256": "02401d1ed90701ebdfd0c891fd7faafb5e957950dfb875f239282abc76319cc2",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "6148373a9fc0a5e874a95df2937e92a02037c441f3a4affefa9fe13a693ec441"
+      }
+    },
+    {
+      "native_frame_id": "011572",
+      "converted_sample_ref": "sample_1735723157200000",
+      "ground": {
+        "native_bytes": 1310,
+        "native_sha256": "7f4d8872f7b0e9082a03d029ac0fcc51cb396894d77290ea83b88519c1096afb",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2569,
+        "native_sha256": "c4774815e4b3777681576029c3b0b0d07df3df3d87639bb977bc01cb160a4fdc",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "6148373a9fc0a5e874a95df2937e92a02037c441f3a4affefa9fe13a693ec441"
+      }
+    },
+    {
+      "native_frame_id": "011573",
+      "converted_sample_ref": "sample_1735723157300000",
+      "ground": {
+        "native_bytes": 1308,
+        "native_sha256": "a21214b903b14d3b65a94945c77ebb8669dd9926baf9a62e15906070fa0501b8",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "017cf510b9555c479753c25cbec6ba58224e282f16937806076fafc0f6befbc7"
+      },
+      "aerial": {
+        "native_bytes": 2584,
+        "native_sha256": "0c829cb424475b2140ff1c9f7653575d886d9ff647f8674cb3b88f8a2d0ab150",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "6148373a9fc0a5e874a95df2937e92a02037c441f3a4affefa9fe13a693ec441"
+      }
+    },
+    {
+      "native_frame_id": "011574",
+      "converted_sample_ref": "sample_1735723157400000",
+      "ground": {
+        "native_bytes": 1491,
+        "native_sha256": "06508c86cfb7dce772d2d013b7cce4b89434298b24e34fefce321a2597b2b4c0",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2591,
+        "native_sha256": "9c3192b902f16be1e4c014f372540ff6279bc891024361647f878e1664978bd8",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "6148373a9fc0a5e874a95df2937e92a02037c441f3a4affefa9fe13a693ec441"
+      }
+    },
+    {
+      "native_frame_id": "011575",
+      "converted_sample_ref": "sample_1735723157500000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "2433e03296b5b08e34817ed65c138b09ae6b41c9fa20ab7b78e171aec271ff0a",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2588,
+        "native_sha256": "0ae998399e8a0d0641b24b2af80cf4e491710c815fa0f78c58b5f437879bbb57",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "6148373a9fc0a5e874a95df2937e92a02037c441f3a4affefa9fe13a693ec441"
+      }
+    },
+    {
+      "native_frame_id": "011576",
+      "converted_sample_ref": "sample_1735723157600000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "0086a30a8a5897f2cf898dc975388c15ab4b8985487f8f4725de752a93f3e804",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2408,
+        "native_sha256": "f3f80cdcd1b7dcd8d71cd588db8853eb570c5446639938321da7d0e91e0dc864",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "bcf05325d5c5b24f91b918a2c540d88fad58e3d86d5f36b3f4cd5159acf10453"
+      }
+    },
+    {
+      "native_frame_id": "011577",
+      "converted_sample_ref": "sample_1735723157700000",
+      "ground": {
+        "native_bytes": 1491,
+        "native_sha256": "7003661724fe6b5943701b0b2ddb9a80f2350a74f3704cb6c8575cf19e32fdb8",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2407,
+        "native_sha256": "24d8ef6059a37f81eae02fc2995144b7ecdb65a5da6ce72b31b6d0ca7edf7c78",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "bcf05325d5c5b24f91b918a2c540d88fad58e3d86d5f36b3f4cd5159acf10453"
+      }
+    },
+    {
+      "native_frame_id": "011578",
+      "converted_sample_ref": "sample_1735723157800000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "0f65a67a792277ca4a0586f418ac883d6f434e775478415fcd67e94532427ddc",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2403,
+        "native_sha256": "59ed5a13b0a61ba07ae3025e860ad087607690cc9ac9ca43acb401655d14598c",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "bcf05325d5c5b24f91b918a2c540d88fad58e3d86d5f36b3f4cd5159acf10453"
+      }
+    },
+    {
+      "native_frame_id": "011579",
+      "converted_sample_ref": "sample_1735723157900000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "79b452ba04934edde61e82ee524c2917c1b21d0188abaeb99a69f1ca218f90ea",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2406,
+        "native_sha256": "31ce43a943d8618f04d07907ea4eec299c927b56d8d50b0b44fa84e29c5f12a3",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "bcf05325d5c5b24f91b918a2c540d88fad58e3d86d5f36b3f4cd5159acf10453"
+      }
+    },
+    {
+      "native_frame_id": "011580",
+      "converted_sample_ref": "sample_1735723158000000",
+      "ground": {
+        "native_bytes": 1676,
+        "native_sha256": "7fcc254b3e9eb3cbf19255c1a0655f318f454ee4de015a5387a88b18488a6510",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2406,
+        "native_sha256": "1eaef346faa3847422fccfae7fd5b8fa4cf2a442522a26bf4176562e96434724",
+        "native_columns": 12,
+        "expected_annotation_count": 13,
+        "expected_instance_category_sha256": "bcf05325d5c5b24f91b918a2c540d88fad58e3d86d5f36b3f4cd5159acf10453"
+      }
+    },
+    {
+      "native_frame_id": "011581",
+      "converted_sample_ref": "sample_1735723158100000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "ce2b82da37fa36088793586d984885a1d696d24b4a577d31ead98fcb56868576",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2593,
+        "native_sha256": "f44d3b9798dce2fe46453917b9fa87aeae59f6bb7e6008af12e77b25ceeab549",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "33ec0158037d192f1d9c901445a243e80e7117bf5c4995cfc689b38232b59f84"
+      }
+    },
+    {
+      "native_frame_id": "011582",
+      "converted_sample_ref": "sample_1735723158200000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "869e406b055ff4bea97dddda946ce9b7edb6a5f9369783415b4646eae1c7b370",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2595,
+        "native_sha256": "1522b09d161398a6fc0b95c0d2893a42a05f0b08f1073fb38f18cda371339eb9",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "33ec0158037d192f1d9c901445a243e80e7117bf5c4995cfc689b38232b59f84"
+      }
+    },
+    {
+      "native_frame_id": "011583",
+      "converted_sample_ref": "sample_1735723158300000",
+      "ground": {
+        "native_bytes": 1673,
+        "native_sha256": "4525f3090f21a241426337303c1961dcaf3bbc0294cb4c691fb83bb791174802",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2611,
+        "native_sha256": "679c4121c8dd312d5b2e9dfc1fe8a4e8f633631c64abe955d88d65aeba9c7f76",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "33ec0158037d192f1d9c901445a243e80e7117bf5c4995cfc689b38232b59f84"
+      }
+    },
+    {
+      "native_frame_id": "011584",
+      "converted_sample_ref": "sample_1735723158400000",
+      "ground": {
+        "native_bytes": 1675,
+        "native_sha256": "7e36e110fb04cd4bd7e249db27040a7f834c4b23b79239748f1b12c210551b1b",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2606,
+        "native_sha256": "b74762a6064105ea5e0570fa81ef04e58482d9565cc0bdd72b6774f593efdbc3",
+        "native_columns": 12,
+        "expected_annotation_count": 14,
+        "expected_instance_category_sha256": "33ec0158037d192f1d9c901445a243e80e7117bf5c4995cfc689b38232b59f84"
+      }
+    },
+    {
+      "native_frame_id": "011585",
+      "converted_sample_ref": "sample_1735723158500000",
+      "ground": {
+        "native_bytes": 1671,
+        "native_sha256": "f22236c801f652a4855cdb892e21cc9b9daa85bc89f75d3de7da8eb1856ac5ee",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2793,
+        "native_sha256": "b8e8edebbca005a21eed2374bc76315b1dc2503a3a8f00435a799a096bf5d36d",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011586",
+      "converted_sample_ref": "sample_1735723158600000",
+      "ground": {
+        "native_bytes": 1675,
+        "native_sha256": "70ff7f3d19015c8e2c821d881f26d69f8d549e98bece7a38f27dc144a0898063",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "4cb7a362415ee4a75964c9b7389f0883507f9fc0ebc524e92166eac51b85247e"
+      },
+      "aerial": {
+        "native_bytes": 2794,
+        "native_sha256": "dabfa25c74fae2cd4387df01b3ea2416723108ec698c2fccf60fb45ea425b4b5",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011587",
+      "converted_sample_ref": "sample_1735723158700000",
+      "ground": {
+        "native_bytes": 1491,
+        "native_sha256": "4e78c744d8483f12a7d7bc3f41acab5ad77e2cff2a943fe3c844626f46bf66b3",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2789,
+        "native_sha256": "a4ee25685f8574564a29b2a2ad5ec51bbccc770bb8cb27658da05d366fe811ab",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011588",
+      "converted_sample_ref": "sample_1735723158800000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "9c1f328f96e43ab4991c1378337927d3574dca593b9d7cd52a99328498ac1e05",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2781,
+        "native_sha256": "90f317968b45104cb9e1a4ddad222f2d5fe34971d8bc943b42b8ca492796b9c3",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011589",
+      "converted_sample_ref": "sample_1735723158900000",
+      "ground": {
+        "native_bytes": 1493,
+        "native_sha256": "ec2096282d39bfa92e71391e78d3892deb098baed993f6b9ff75fa0adf819ff9",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2776,
+        "native_sha256": "c4e0f6cbd3028ade400c9e0d4756c44c28de332f27f3a32f76cec1dd52932fb9",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011590",
+      "converted_sample_ref": "sample_1735723159000000",
+      "ground": {
+        "native_bytes": 1493,
+        "native_sha256": "0bae0aa7148b18f1f1642191abde92d4ae804b08e447627ec97439cbb9c3ee57",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2787,
+        "native_sha256": "b8205da04f4c7e3fc3d96201e6d143026fc061660c7d551a524fbcb49499c414",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011591",
+      "converted_sample_ref": "sample_1735723159100000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "88805bfb198fa6745f1baf82e048784d746443ed249eccac3243623bd09a9773",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2785,
+        "native_sha256": "b4b8a5618c418770341797e594576256b24f72aede3d2929e62bedd058dc9ea6",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011592",
+      "converted_sample_ref": "sample_1735723159200000",
+      "ground": {
+        "native_bytes": 1491,
+        "native_sha256": "55a674185291714cf054f6fecbb2547aee59bfb2e58231351bdddc134c5587e6",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2778,
+        "native_sha256": "35b86d5dc3b49e420a86c5d4f266af95dffb3283b75dbc31047c45a6b3b44a15",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011593",
+      "converted_sample_ref": "sample_1735723159300000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "9afcdece480711d0eac385f6e56c50842ed44754e714b8d1b72e5d168620b551",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2965,
+        "native_sha256": "854793ffdb15eea79fbf05f5dc1e24428581dc894f051faf7949bbae3dfa0c00",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "2c50d0a82e5b083e6a9c8ec463183befb7ce52da6fad7d415c8f6cb8cac1eeab"
+      }
+    },
+    {
+      "native_frame_id": "011594",
+      "converted_sample_ref": "sample_1735723159400000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "f85bd1fc9a32a47c0897c3fc9a09e7e2b9957fed85d966afca168f2700d23b6c",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2777,
+        "native_sha256": "b07f4a045d7f584190b2654be9fae6f056a1b946e2fbc47672ee47d103115294",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011595",
+      "converted_sample_ref": "sample_1735723159500000",
+      "ground": {
+        "native_bytes": 1492,
+        "native_sha256": "2d74dc728a0303141fd18d212bb86bdf804f0c2bf1e7ebd40270c3a675e515a9",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2779,
+        "native_sha256": "c5448e027523e666f8cb42e5b557fe9fc53b21358636111177a31d5d650e4640",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011596",
+      "converted_sample_ref": "sample_1735723159600000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "166f67ada9278741b6d5e30af83a420fd1f45acac61b9301ca39c0beac43e9dc",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2785,
+        "native_sha256": "1be556391f02cbdbdb459c6ff23fdeea9dc74ad4b7d231c1fd92ffd978ef6ed5",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011597",
+      "converted_sample_ref": "sample_1735723159700000",
+      "ground": {
+        "native_bytes": 1306,
+        "native_sha256": "118fe25045b2bfd3330ad419dfee19e22d88e8909f72a4227dd5688eca85d23b",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "01aedb204e3f1428fb5698d2b00fe9acc0af662cfdc8d75f35384548a752b479"
+      },
+      "aerial": {
+        "native_bytes": 2785,
+        "native_sha256": "b1b4812bb43020abc359fb492d772ca6cdd9bff8efe4d080af65dca56c813b51",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011598",
+      "converted_sample_ref": "sample_1735723159800000",
+      "ground": {
+        "native_bytes": 1306,
+        "native_sha256": "118fe25045b2bfd3330ad419dfee19e22d88e8909f72a4227dd5688eca85d23b",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "01aedb204e3f1428fb5698d2b00fe9acc0af662cfdc8d75f35384548a752b479"
+      },
+      "aerial": {
+        "native_bytes": 2776,
+        "native_sha256": "5a63a2e98b302dcdffba3003a0c01742155d95e69bd7b1b492c2f84098153b3d",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011599",
+      "converted_sample_ref": "sample_1735723159900000",
+      "ground": {
+        "native_bytes": 1306,
+        "native_sha256": "118fe25045b2bfd3330ad419dfee19e22d88e8909f72a4227dd5688eca85d23b",
+        "native_columns": 12,
+        "expected_annotation_count": 7,
+        "expected_instance_category_sha256": "01aedb204e3f1428fb5698d2b00fe9acc0af662cfdc8d75f35384548a752b479"
+      },
+      "aerial": {
+        "native_bytes": 2779,
+        "native_sha256": "a46dda3a529dd47375c1cd2d6f054769177473d68b1e7f9c2fc342e7520744d5",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011600",
+      "converted_sample_ref": "sample_1735723160000000",
+      "ground": {
+        "native_bytes": 1491,
+        "native_sha256": "40c7a2ed588b64bc49b93d7809420048722feda98cf096ff2664371962fcb77e",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2775,
+        "native_sha256": "53ed92cf9757748fe8f8f3517f6c90a28a58629a9f9d82c2d4d4a3e04d26afde",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011601",
+      "converted_sample_ref": "sample_1735723160100000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "ea5cd3f189490299d52828fff208fd2b6424eb4e4c641b3936c858d5b5adc68f",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2784,
+        "native_sha256": "103a01655a0bebefe86dea8632f9a838129ba9dba7b773273fdf9c2ee0982ad3",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "5b709af8562212bdc764dd79b0c357ecd32cd9fe585c22574cb44660a82c566b"
+      }
+    },
+    {
+      "native_frame_id": "011602",
+      "converted_sample_ref": "sample_1735723160200000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "1142cff4d6fff286f9694bf72e1ce70deb7a42d8e8f27c96dc677b045df77163",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2977,
+        "native_sha256": "ea5a84c8decf491ed086d7a50eb49ce6ae879929568782f21e96c08a49771dc3",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "2c50d0a82e5b083e6a9c8ec463183befb7ce52da6fad7d415c8f6cb8cac1eeab"
+      }
+    },
+    {
+      "native_frame_id": "011603",
+      "converted_sample_ref": "sample_1735723160300000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "506ecafb1d05d3a544724330fdc19b03941e1e47aeaa98053a094087c1c7bc95",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2963,
+        "native_sha256": "43c7b0ca723c49e59d50cd994753f189ab848a8482ae62320b3f110b8121ab0b",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "2c50d0a82e5b083e6a9c8ec463183befb7ce52da6fad7d415c8f6cb8cac1eeab"
+      }
+    },
+    {
+      "native_frame_id": "011604",
+      "converted_sample_ref": "sample_1735723160400000",
+      "ground": {
+        "native_bytes": 1489,
+        "native_sha256": "dee8fc00a3ce3b685d989d1017597bf1e207b1e882ce9ce1cfb50de27c1599e2",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2971,
+        "native_sha256": "4636b1ac59983e6eb7bdb972b1957df76cf5da6df78208af76aeac2800c91a46",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "2c50d0a82e5b083e6a9c8ec463183befb7ce52da6fad7d415c8f6cb8cac1eeab"
+      }
+    },
+    {
+      "native_frame_id": "011605",
+      "converted_sample_ref": "sample_1735723160500000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "5605a35082a71a64c11be93ce13598a99203ff746976c0fdad209acf0a90ba62",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2771,
+        "native_sha256": "fc609d1d4c0f299682f8bc21f4da8c9ed205ac60c3aec61f2795252798b3c721",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "c05ad602d5c2a9ac2025ee34c070bfd4f370dd63655e3501a0558cf8e9cf016e"
+      }
+    },
+    {
+      "native_frame_id": "011606",
+      "converted_sample_ref": "sample_1735723160600000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "0f794f4da65c6c0c50877cda754f99082259975238a8408b925b2ac41d8a7a4c",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2775,
+        "native_sha256": "687d1dc4be460a93fbe1d9c1ce7c489931cde3cc4b083eb3f69a774cfeda555a",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "c05ad602d5c2a9ac2025ee34c070bfd4f370dd63655e3501a0558cf8e9cf016e"
+      }
+    },
+    {
+      "native_frame_id": "011607",
+      "converted_sample_ref": "sample_1735723160700000",
+      "ground": {
+        "native_bytes": 1490,
+        "native_sha256": "fe585092c2b3d161b8664895316a3674fb576d8e225712f7eab51bcc3f68ded9",
+        "native_columns": 12,
+        "expected_annotation_count": 8,
+        "expected_instance_category_sha256": "4b67bc57b3f6bc76a25381fc7b745e536da10bf7f45a63f484557600dbf2d107"
+      },
+      "aerial": {
+        "native_bytes": 2781,
+        "native_sha256": "8a009a9522ce8f72631d4da52aaa837d2df97ed53fdce4bf857ccca15239da15",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "c05ad602d5c2a9ac2025ee34c070bfd4f370dd63655e3501a0558cf8e9cf016e"
+      }
+    },
+    {
+      "native_frame_id": "011608",
+      "converted_sample_ref": "sample_1735723160800000",
+      "ground": {
+        "native_bytes": 1683,
+        "native_sha256": "89f81c543765cccdbf32a5831cf92c99e9a0abc4415bbaa2bd33fa75d54872ba",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2976,
+        "native_sha256": "0060b861847431da7546f8ee5ce28723a3c1d4787dc9c5f9409c189aec0ea87d",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "b6c6a0bceee59104357b503eed7cbcfb8dd92e1f4b0840c6bddb6a35391c146d"
+      }
+    },
+    {
+      "native_frame_id": "011609",
+      "converted_sample_ref": "sample_1735723160900000",
+      "ground": {
+        "native_bytes": 1685,
+        "native_sha256": "959890c85918272a46827d83a1561faed3007cafb7652ee0ff8e00bba493bca4",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2979,
+        "native_sha256": "1966e2f60dba40f73090a3388088beea8d81bdb78a53028fb883239f573fb3ef",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "b6c6a0bceee59104357b503eed7cbcfb8dd92e1f4b0840c6bddb6a35391c146d"
+      }
+    },
+    {
+      "native_frame_id": "011610",
+      "converted_sample_ref": "sample_1735723161000000",
+      "ground": {
+        "native_bytes": 1684,
+        "native_sha256": "6416e910c3e6a233664c7aac77c234fdc1acada6ea34d19c5617e4ad59f8ab35",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2977,
+        "native_sha256": "be82b85422e352fa56d5307e607cbb6cdf08155e6c4e3be41c071bdaa283376e",
+        "native_columns": 12,
+        "expected_annotation_count": 16,
+        "expected_instance_category_sha256": "b6c6a0bceee59104357b503eed7cbcfb8dd92e1f4b0840c6bddb6a35391c146d"
+      }
+    },
+    {
+      "native_frame_id": "011611",
+      "converted_sample_ref": "sample_1735723161100000",
+      "ground": {
+        "native_bytes": 1687,
+        "native_sha256": "4bf052ac028b02e45ea1d7063de2809b534183d7211043c492f5498acceaa386",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2783,
+        "native_sha256": "d78bdfced599d917a882a2c77f585630cbb44f1ae65ea5b420e4636d9fbbb847",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011612",
+      "converted_sample_ref": "sample_1735723161200000",
+      "ground": {
+        "native_bytes": 1682,
+        "native_sha256": "32555faed3ce213e502ca47f49f29bb334c7593cbaa26d336dae6f0eddde30c2",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2788,
+        "native_sha256": "1f7c1adbfd4ce16a4223580b06924efe73ef5b05dd8b285e6d970effa91f8639",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011613",
+      "converted_sample_ref": "sample_1735723161300000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "dd11da748f04f63b46dd080806483247cdf8554f3e97ae9a8db2be4a2333bfec",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2791,
+        "native_sha256": "4f436c5ae465dfa3370a343d56aa0510357802a58be9cbd0222ff6bc538441dd",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011614",
+      "converted_sample_ref": "sample_1735723161400000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "27471ab818bfe02c8145f1b78517c771f8ad4533787fe5aa836f8e214c0fff01",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2800,
+        "native_sha256": "845ecd855b61438e58507b1780ff7e6a2031664d987f2f46653061830dce1957",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011615",
+      "converted_sample_ref": "sample_1735723161500000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "eafa736f4d794e1371dfd880c61203f0349579f7a77417b8658dac10d4be0e9f",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2788,
+        "native_sha256": "0fee36e1c67a6976ea1c3e6feb11b15ee3d33c5f854fca1be8b56f5136e9b28e",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011616",
+      "converted_sample_ref": "sample_1735723161600000",
+      "ground": {
+        "native_bytes": 1684,
+        "native_sha256": "ced9834084e568756dd5e0ab6a49d392eb63cd6f16983b3706dd2a4453f81636",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2790,
+        "native_sha256": "a32fece284aa0409f433461b72e0ac9254f27bdc5047635a90f7ad0a742fa8a8",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011617",
+      "converted_sample_ref": "sample_1735723161700000",
+      "ground": {
+        "native_bytes": 1685,
+        "native_sha256": "c83ca71d809109aace9d536aec741f7102c7d87bfdd8f22e7a041b6d5eaa91e3",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2789,
+        "native_sha256": "3232f2d0e9eb7d0ff83eb360629abb0fbea902e3b6cc113b4c578f529fc06e98",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011618",
+      "converted_sample_ref": "sample_1735723161800000",
+      "ground": {
+        "native_bytes": 1683,
+        "native_sha256": "caa12b11cd5a80fab0953984e02bed70b7f643c915e77c0535dfbe161a75362a",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2792,
+        "native_sha256": "e98da27d121482104236be794a750371e9277f528b0d01af4f7bb12facc582c2",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    },
+    {
+      "native_frame_id": "011619",
+      "converted_sample_ref": "sample_1735723161900000",
+      "ground": {
+        "native_bytes": 1686,
+        "native_sha256": "0b8a0cd4a4111e2b36296a8030b2500f972f8be92de46b8768f9797b871d2220",
+        "native_columns": 12,
+        "expected_annotation_count": 9,
+        "expected_instance_category_sha256": "23a08d630f71e3807108acd0e78972f0b213b46f0f5ab1a2e4a6075b87db05bd"
+      },
+      "aerial": {
+        "native_bytes": 2784,
+        "native_sha256": "1f51e69717a379fa6648ecf159d6867ad2b31c49ff6925d955dfe82b416d6e1e",
+        "native_columns": 12,
+        "expected_annotation_count": 15,
+        "expected_instance_category_sha256": "a20faed5054d414ecdd5073559c30f8924c8fc2086bcd3ddc681d440b5f7af80"
+      }
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "dataset_stats": {
+    "dataset": "V2U4Real (CVPR 2026) Official Labeled Validation Split (Real-World Vehicle + UAV Ouster LiDAR)",
+    "n_scenes": 9,
+    "n_frames": 2474,
+    "total_shared_gt": 8286,
+    "mean_shared_gt_per_frame": 3.35,
+    "mean_ground_objs_per_frame": 14.55,
+    "mean_uav_objs_per_frame": 3.79,
+    "native_world_center_diff_median_m": 0.3578,
+    "native_world_center_diff_mean_m": 0.4401,
+    "native_world_center_diff_p95_m": 1.0817,
+    "raw_cross_agent_id_agreement_pct": 83.83,
+    "per_scene": {
+      "2025-07-17-16-12_7": {
+        "frames": 91,
+        "shared_gt": 317,
+        "mean_g": 7.79,
+        "mean_a": 4.23
+      },
+      "2025-07-17-16-12_8": {
+        "frames": 136,
+        "shared_gt": 475,
+        "mean_g": 9.64,
+        "mean_a": 3.65
+      },
+      "2025-07-17-16-35_2": {
+        "frames": 196,
+        "shared_gt": 877,
+        "mean_g": 37.45,
+        "mean_a": 4.71
+      },
+      "2025-07-17-16-50_6": {
+        "frames": 532,
+        "shared_gt": 1729,
+        "mean_g": 16.93,
+        "mean_a": 3.54
+      },
+      "2025-07-17-17-07_1": {
+        "frames": 381,
+        "shared_gt": 1828,
+        "mean_g": 16.91,
+        "mean_a": 6.08
+      },
+      "2025-07-17-17-42_7": {
+        "frames": 91,
+        "shared_gt": 386,
+        "mean_g": 9.43,
+        "mean_a": 4.32
+      },
+      "2025-07-18-12-10_4": {
+        "frames": 320,
+        "shared_gt": 1333,
+        "mean_g": 19.25,
+        "mean_a": 4.41
+      },
+      "2025-07-18-12-37_5": {
+        "frames": 350,
+        "shared_gt": 931,
+        "mean_g": 3.5,
+        "mean_a": 2.87
+      },
+      "2025-07-18-12-53_4": {
+        "frames": 377,
+        "shared_gt": 410,
+        "mean_g": 7.83,
+        "mean_a": 1.49
+      }
+    }
+  },
+  "regimes": {
+    "D0": {
+      "bucket_frames": {
+        "weak_le2": 1057,
+        "mid_3_5": 1051,
+        "dense_ge6": 366
+      },
+      "overall": {
+        "Hungarian": {
+          "f1": 99.51,
+          "prec": 99.04,
+          "rec": 99.98,
+          "tp": 8284,
+          "fp": 80,
+          "fn": 2
+        },
+        "RC-Only": {
+          "f1": 99.0,
+          "prec": 98.46,
+          "rec": 99.55,
+          "tp": 8249,
+          "fp": 129,
+          "fn": 37
+        },
+        "Budget-ST-RC+": {
+          "f1": 98.93,
+          "prec": 98.39,
+          "rec": 99.48,
+          "tp": 8243,
+          "fp": 135,
+          "fn": 43
+        }
+      },
+      "strat": {
+        "Hungarian": {
+          "weak_le2": {
+            "f1": 99.28,
+            "prec": 98.57,
+            "rec": 100.0,
+            "tp": 1521,
+            "fp": 22,
+            "fn": 0
+          },
+          "mid_3_5": {
+            "f1": 99.64,
+            "prec": 99.31,
+            "rec": 99.97,
+            "tp": 3874,
+            "fp": 27,
+            "fn": 1
+          },
+          "dense_ge6": {
+            "f1": 99.45,
+            "prec": 98.94,
+            "rec": 99.97,
+            "tp": 2889,
+            "fp": 31,
+            "fn": 1
+          }
+        },
+        "RC-Only": {
+          "weak_le2": {
+            "f1": 98.86,
+            "prec": 98.06,
+            "rec": 99.67,
+            "tp": 1516,
+            "fp": 30,
+            "fn": 5
+          },
+          "mid_3_5": {
+            "f1": 99.23,
+            "prec": 98.77,
+            "rec": 99.69,
+            "tp": 3863,
+            "fp": 48,
+            "fn": 12
+          },
+          "dense_ge6": {
+            "f1": 98.78,
+            "prec": 98.25,
+            "rec": 99.31,
+            "tp": 2870,
+            "fp": 51,
+            "fn": 20
+          }
+        },
+        "Budget-ST-RC+": {
+          "weak_le2": {
+            "f1": 98.86,
+            "prec": 98.06,
+            "rec": 99.67,
+            "tp": 1516,
+            "fp": 30,
+            "fn": 5
+          },
+          "mid_3_5": {
+            "f1": 99.2,
+            "prec": 98.75,
+            "rec": 99.66,
+            "tp": 3862,
+            "fp": 49,
+            "fn": 13
+          },
+          "dense_ge6": {
+            "f1": 98.61,
+            "prec": 98.08,
+            "rec": 99.13,
+            "tp": 2865,
+            "fp": 56,
+            "fn": 25
+          }
+        }
+      },
+      "over_budget_frames": 0,
+      "max_step_loss": 0.3324
+    },
+    "D2": {
+      "bucket_frames": {
+        "weak_le2": 1057,
+        "mid_3_5": 1051,
+        "dense_ge6": 366
+      },
+      "overall": {
+        "Hungarian": {
+          "f1": 71.65,
+          "prec": 83.31,
+          "rec": 62.85,
+          "tp": 5208,
+          "fp": 1043,
+          "fn": 3078
+        },
+        "RC-Only": {
+          "f1": 98.05,
+          "prec": 97.6,
+          "rec": 98.52,
+          "tp": 8163,
+          "fp": 201,
+          "fn": 123
+        },
+        "Budget-ST-RC+": {
+          "f1": 98.09,
+          "prec": 97.58,
+          "rec": 98.6,
+          "tp": 8170,
+          "fp": 203,
+          "fn": 116
+        }
+      },
+      "strat": {
+        "Hungarian": {
+          "weak_le2": {
+            "f1": 89.7,
+            "prec": 96.8,
+            "rec": 83.56,
+            "tp": 1271,
+            "fp": 42,
+            "fn": 250
+          },
+          "mid_3_5": {
+            "f1": 75.86,
+            "prec": 90.92,
+            "rec": 65.08,
+            "tp": 2522,
+            "fp": 252,
+            "fn": 1353
+          },
+          "dense_ge6": {
+            "f1": 56.0,
+            "prec": 65.39,
+            "rec": 48.96,
+            "tp": 1415,
+            "fp": 749,
+            "fn": 1475
+          }
+        },
+        "RC-Only": {
+          "weak_le2": {
+            "f1": 98.03,
+            "prec": 97.96,
+            "rec": 98.09,
+            "tp": 1492,
+            "fp": 31,
+            "fn": 29
+          },
+          "mid_3_5": {
+            "f1": 99.09,
+            "prec": 98.72,
+            "rec": 99.46,
+            "tp": 3854,
+            "fp": 50,
+            "fn": 21
+          },
+          "dense_ge6": {
+            "f1": 96.69,
+            "prec": 95.91,
+            "rec": 97.47,
+            "tp": 2817,
+            "fp": 120,
+            "fn": 73
+          }
+        },
+        "Budget-ST-RC+": {
+          "weak_le2": {
+            "f1": 98.03,
+            "prec": 97.96,
+            "rec": 98.09,
+            "tp": 1492,
+            "fp": 31,
+            "fn": 29
+          },
+          "mid_3_5": {
+            "f1": 99.15,
+            "prec": 98.7,
+            "rec": 99.61,
+            "tp": 3860,
+            "fp": 51,
+            "fn": 15
+          },
+          "dense_ge6": {
+            "f1": 96.69,
+            "prec": 95.88,
+            "rec": 97.51,
+            "tp": 2818,
+            "fp": 121,
+            "fn": 72
+          }
+        }
+      },
+      "over_budget_frames": 0,
+      "max_step_loss": 0.2825
+    },
+    "D2XL": {
+      "bucket_frames": {
+        "weak_le2": 1057,
+        "mid_3_5": 1051,
+        "dense_ge6": 366
+      },
+      "overall": {
+        "Hungarian": {
+          "f1": 31.67,
+          "prec": 64.29,
+          "rec": 21.01,
+          "tp": 1741,
+          "fp": 967,
+          "fn": 6545
+        },
+        "RC-Only": {
+          "f1": 95.87,
+          "prec": 97.5,
+          "rec": 94.29,
+          "tp": 7813,
+          "fp": 200,
+          "fn": 473
+        },
+        "Budget-ST-RC+": {
+          "f1": 95.95,
+          "prec": 97.52,
+          "rec": 94.44,
+          "tp": 7825,
+          "fp": 199,
+          "fn": 461
+        }
+      },
+      "strat": {
+        "Hungarian": {
+          "weak_le2": {
+            "f1": 35.96,
+            "prec": 84.84,
+            "rec": 22.81,
+            "tp": 347,
+            "fp": 62,
+            "fn": 1174
+          },
+          "mid_3_5": {
+            "f1": 36.91,
+            "prec": 76.13,
+            "rec": 24.36,
+            "tp": 944,
+            "fp": 296,
+            "fn": 2931
+          },
+          "dense_ge6": {
+            "f1": 22.79,
+            "prec": 42.49,
+            "rec": 15.57,
+            "tp": 450,
+            "fp": 609,
+            "fn": 2440
+          }
+        },
+        "RC-Only": {
+          "weak_le2": {
+            "f1": 84.99,
+            "prec": 97.37,
+            "rec": 75.41,
+            "tp": 1147,
+            "fp": 31,
+            "fn": 374
+          },
+          "mid_3_5": {
+            "f1": 99.0,
+            "prec": 98.72,
+            "rec": 99.28,
+            "tp": 3847,
+            "fp": 50,
+            "fn": 28
+          },
+          "dense_ge6": {
+            "f1": 96.74,
+            "prec": 95.95,
+            "rec": 97.54,
+            "tp": 2819,
+            "fp": 119,
+            "fn": 71
+          }
+        },
+        "Budget-ST-RC+": {
+          "weak_le2": {
+            "f1": 84.99,
+            "prec": 97.37,
+            "rec": 75.41,
+            "tp": 1147,
+            "fp": 31,
+            "fn": 374
+          },
+          "mid_3_5": {
+            "f1": 99.11,
+            "prec": 98.69,
+            "rec": 99.54,
+            "tp": 3857,
+            "fp": 51,
+            "fn": 18
+          },
+          "dense_ge6": {
+            "f1": 96.81,
+            "prec": 96.02,
+            "rec": 97.61,
+            "tp": 2821,
+            "fp": 117,
+            "fn": 69
+          }
+        }
+      },
+      "over_budget_frames": 0,
+      "max_step_loss": 0.4008
+    },
+    "D4": {
+      "bucket_frames": {
+        "weak_le2": 1057,
+        "mid_3_5": 1051,
+        "dense_ge6": 366
+      },
+      "overall": {
+        "Hungarian": {
+          "f1": 15.86,
+          "prec": 50.03,
+          "rec": 9.43,
+          "tp": 781,
+          "fp": 780,
+          "fn": 7505
+        },
+        "RC-Only": {
+          "f1": 95.65,
+          "prec": 97.67,
+          "rec": 93.7,
+          "tp": 7764,
+          "fp": 185,
+          "fn": 522
+        },
+        "Budget-ST-RC+": {
+          "f1": 95.75,
+          "prec": 97.71,
+          "rec": 93.86,
+          "tp": 7777,
+          "fp": 182,
+          "fn": 509
+        }
+      },
+      "strat": {
+        "Hungarian": {
+          "weak_le2": {
+            "f1": 13.93,
+            "prec": 63.3,
+            "rec": 7.82,
+            "tp": 119,
+            "fp": 69,
+            "fn": 1402
+          },
+          "mid_3_5": {
+            "f1": 18.12,
+            "prec": 59.57,
+            "rec": 10.68,
+            "tp": 414,
+            "fp": 281,
+            "fn": 3461
+          },
+          "dense_ge6": {
+            "f1": 13.9,
+            "prec": 36.58,
+            "rec": 8.58,
+            "tp": 248,
+            "fp": 430,
+            "fn": 2642
+          }
+        },
+        "RC-Only": {
+          "weak_le2": {
+            "f1": 82.26,
+            "prec": 96.88,
+            "rec": 71.47,
+            "tp": 1087,
+            "fp": 35,
+            "fn": 434
+          },
+          "mid_3_5": {
+            "f1": 98.94,
+            "prec": 98.69,
+            "rec": 99.2,
+            "tp": 3844,
+            "fp": 51,
+            "fn": 31
+          },
+          "dense_ge6": {
+            "f1": 97.32,
+            "prec": 96.62,
+            "rec": 98.03,
+            "tp": 2833,
+            "fp": 99,
+            "fn": 57
+          }
+        },
+        "Budget-ST-RC+": {
+          "weak_le2": {
+            "f1": 82.26,
+            "prec": 96.88,
+            "rec": 71.47,
+            "tp": 1087,
+            "fp": 35,
+            "fn": 434
+          },
+          "mid_3_5": {
+            "f1": 99.07,
+            "prec": 98.69,
+            "rec": 99.46,
+            "tp": 3854,
+            "fp": 51,
+            "fn": 21
+          },
+          "dense_ge6": {
+            "f1": 97.42,
+            "prec": 96.73,
+            "rec": 98.13,
+            "tp": 2836,
+            "fp": 96,
+            "fn": 54
+          }
+        }
+      },
+      "over_budget_frames": 0,
+      "max_step_loss": 0.3907
+    }
+  },
+  "elapsed_s": 322.59
+}

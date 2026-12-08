@@ -1,0 +1,2327 @@
+{
+  "supported_false_edges_in_fixed_not_in_base_or_budget": 5,
+  "strict_events": 1,
+  "distinct_qualifying_chains": 1,
+  "exported": 1,
+  "cases": [
+    {
+      "scene": "Town10HD-010",
+      "source_sample": "sample_1735724711300000",
+      "source_false_edge": [
+        3,
+        3
+      ],
+      "target_sample": "sample_1735724711400000",
+      "target_false_edge": [
+        3,
+        3
+      ],
+      "frames": [
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027111",
+          "sample_token": "sample_1735724711100000",
+          "timestamp_us": 1735724711100000,
+          "n_shared_gt": 6,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11850",
+            "instance_11864",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "rho": null,
+          "rho_undefined_reason": "fewer_than_4_common_objects",
+          "rho_common_ids_count": 3,
+          "legal_edges": 16,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711100000:0",
+                "class": "car",
+                "world_center_m": [
+                  81.02655267267376,
+                  53.22203110256622,
+                  0.40598763471143184
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711100000:1",
+                "class": "car",
+                "world_center_m": [
+                  103.0490577821898,
+                  10.397554135372083,
+                  0.6485427190248192
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711100000:2",
+                "class": "car",
+                "world_center_m": [
+                  89.09318462882824,
+                  60.44725592253275,
+                  2.3845014046845647
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711100000:3",
+                "class": "car",
+                "world_center_m": [
+                  112.3700117424307,
+                  9.629819350752406,
+                  0.5954773502376746
+                ],
+                "key": "scene_42/ground/pred/6",
+                "evaluation_id": null
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711100000:0",
+                "class": "car",
+                "world_center_m": [
+                  81.19976744697867,
+                  53.10566898554434,
+                  1.3963415062454914
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711100000:1",
+                "class": "car",
+                "world_center_m": [
+                  89.41774276155536,
+                  60.200449208367615,
+                  6.710028855358782
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711100000:2",
+                "class": "car",
+                "world_center_m": [
+                  103.15725120365276,
+                  9.875190096156203,
+                  0.8325264159608707
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "aerial:sample_1735724711100000:3",
+                "class": "car",
+                "world_center_m": [
+                  110.19808760296402,
+                  12.194301689239495,
+                  1.012802432043987
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 2.6075840661961167,
+              "R_x0": 2.6075840661961167,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.15139180696217136,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 2.6075840661961167,
+              "R_x0": 2.6075840661961167,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.15139180696217136,
+                  "written_us": 1735724711000000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "undefined"
+        },
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027112",
+          "sample_token": "sample_1735724711200000",
+          "timestamp_us": 1735724711200000,
+          "n_shared_gt": 6,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11850",
+            "instance_11864",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "rho": null,
+          "rho_undefined_reason": "fewer_than_4_common_objects",
+          "rho_common_ids_count": 3,
+          "legal_edges": 16,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711200000:0",
+                "class": "car",
+                "world_center_m": [
+                  81.42115157301598,
+                  53.02511822395154,
+                  0.4036084179750419
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711200000:1",
+                "class": "car",
+                "world_center_m": [
+                  88.70351078635076,
+                  60.96082868392248,
+                  2.4256878052856483
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711200000:2",
+                "class": "car",
+                "world_center_m": [
+                  103.08393986529731,
+                  10.69944081836563,
+                  0.6938218944554186
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711200000:3",
+                "class": "car",
+                "world_center_m": [
+                  112.45048724808788,
+                  10.26498152226096,
+                  0.6571789624766666
+                ],
+                "key": "scene_42/ground/pred/6",
+                "evaluation_id": null
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711200000:0",
+                "class": "car",
+                "world_center_m": [
+                  81.9908042373023,
+                  52.69814221623258,
+                  1.45467871013674
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711200000:1",
+                "class": "car",
+                "world_center_m": [
+                  88.90612639417553,
+                  60.423721135457754,
+                  6.839479399305148
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711200000:2",
+                "class": "car",
+                "world_center_m": [
+                  110.52936235133143,
+                  12.658615672232536,
+                  1.9658417774521375
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              },
+              {
+                "det_id": "aerial:sample_1735724711200000:3",
+                "class": "car",
+                "world_center_m": [
+                  102.98827128141208,
+                  9.722216181797933,
+                  1.6510646040540173
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 2.979665342492546,
+              "R_x0": 2.979665342492546,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    2
+                  ],
+                  "support": 0.5234730832586006,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 2.979665342492546,
+              "R_x0": 2.979665342492546,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    2
+                  ],
+                  "support": 0.5234730832586006,
+                  "written_us": 1735724711100000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "undefined"
+        },
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027113",
+          "sample_token": "sample_1735724711300000",
+          "timestamp_us": 1735724711300000,
+          "n_shared_gt": 7,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11850",
+            "instance_11860",
+            "instance_11864",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "rho": 0.0,
+          "rho_undefined_reason": null,
+          "rho_common_ids_count": 5,
+          "legal_edges": 16,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711300000:0",
+                "class": "car",
+                "world_center_m": [
+                  81.82769587002751,
+                  52.79104495555484,
+                  0.40123706524838165
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711300000:1",
+                "class": "car",
+                "world_center_m": [
+                  88.09056652009096,
+                  61.27834772063045,
+                  2.4512723021944147
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711300000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.9857417043462,
+                  10.907195922740748,
+                  0.7455989845756696
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711300000:3",
+                "class": "car",
+                "world_center_m": [
+                  112.13700616999375,
+                  10.358497269730023,
+                  0.7197044681928995
+                ],
+                "key": "scene_42/ground/pred/6",
+                "evaluation_id": null
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711300000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.16956826506635,
+                  52.4336359075789,
+                  1.5256941275159441
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711300000:1",
+                "class": "car",
+                "world_center_m": [
+                  87.99833875236823,
+                  60.95953381443999,
+                  6.93518052279363
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711300000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.81675581857627,
+                  9.481840306634652,
+                  2.765011741253332
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "aerial:sample_1735724711300000:3",
+                "class": "car",
+                "world_center_m": [
+                  110.70130743964663,
+                  12.982990370990073,
+                  3.2000073387256442
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 3.218237944859749,
+              "R_x0": 3.218237944859749,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.7620456856258033,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    3,
+                    2
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 3.218237944859749,
+              "R_x0": 3.218237944859749,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.7620456856258033,
+                  "written_us": 1735724711200000,
+                  "origin_edge": [
+                    3,
+                    2
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "low"
+        },
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027114",
+          "sample_token": "sample_1735724711400000",
+          "timestamp_us": 1735724711400000,
+          "n_shared_gt": 7,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11837",
+            "instance_11850",
+            "instance_11860",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "rho": 0.0,
+          "rho_undefined_reason": null,
+          "rho_common_ids_count": 6,
+          "legal_edges": 20,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711400000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.25974171909301,
+                  52.545959024943556,
+                  0.4001473851480668
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711400000:1",
+                "class": "car",
+                "world_center_m": [
+                  87.27435390524914,
+                  61.3815847675798,
+                  2.481323677702572
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711400000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.70204954420343,
+                  10.531115002582837,
+                  0.8254094111468722
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711400000:3",
+                "class": "car",
+                "world_center_m": [
+                  111.72689440617498,
+                  11.144807656770645,
+                  0.8077775394110023
+                ],
+                "key": "scene_42/ground/pred/6",
+                "evaluation_id": null
+              },
+              {
+                "det_id": "ground:sample_1735724711400000:4",
+                "class": "car",
+                "world_center_m": [
+                  109.36810340750802,
+                  13.68903649242825,
+                  0.8353060730198186
+                ],
+                "key": "scene_42/ground/pred/8",
+                "evaluation_id": "instance_11835"
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711400000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.513169753567,
+                  52.33846403042166,
+                  1.6006464986934255
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711400000:1",
+                "class": "car",
+                "world_center_m": [
+                  87.1313869168761,
+                  61.35020339863166,
+                  6.89552765699468
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711400000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.56707676955365,
+                  9.295243174837665,
+                  3.9933033118746195
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "aerial:sample_1735724711400000:3",
+                "class": "car",
+                "world_center_m": [
+                  110.73169291023359,
+                  13.760234043657867,
+                  4.543112530223723
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 3,
+              "fp": 1,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 1.4329242012806302,
+              "weight_m": 2.0,
+              "U": 3.2749230123119273,
+              "R_x0": 2.4561922592339456,
+              "A": 0.8187307530779818,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.6107013790800849,
+              "U": 3.2749230123119273,
+              "R_x0": 2.4561922592339456,
+              "A": 0.8187307530779818,
+              "budget_activated": true,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711300000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 1,
+              "removed_true": 1
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 1,
+              "removed_false": 1,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "low"
+        },
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027115",
+          "sample_token": "sample_1735724711500000",
+          "timestamp_us": 1735724711500000,
+          "n_shared_gt": 7,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11837",
+            "instance_11850",
+            "instance_11860",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "rho": 0.0,
+          "rho_undefined_reason": null,
+          "rho_common_ids_count": 6,
+          "legal_edges": 16,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711500000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.69613428240629,
+                  52.28165239565072,
+                  0.395942491341146
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711500000:1",
+                "class": "car",
+                "world_center_m": [
+                  86.45762290036032,
+                  61.72550575210524,
+                  2.4842725367088923
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711500000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.6771939620566,
+                  10.433482446690327,
+                  0.8390929302924244
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711500000:3",
+                "class": "car",
+                "world_center_m": [
+                  109.71830775814932,
+                  15.186987325917855,
+                  0.8421838857054511
+                ],
+                "key": "scene_42/ground/pred/8",
+                "evaluation_id": "instance_11835"
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711500000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.80279173807533,
+                  52.162722568595676,
+                  1.6189579078725878
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711500000:1",
+                "class": "car",
+                "world_center_m": [
+                  86.39037534509477,
+                  61.7396368309464,
+                  6.863585761576346
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711500000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.4389153954849,
+                  9.239751917685759,
+                  4.514409987864585
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "aerial:sample_1735724711500000:3",
+                "class": "car",
+                "world_center_m": [
+                  110.36774144574183,
+                  13.893444270407343,
+                  5.152519262708086
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 2.4561922592339456,
+              "R_x0": 2.4561922592339456,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 3.2749230123119273,
+              "R_x0": 3.2749230123119273,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711400000,
+                  "origin_edge": [
+                    4,
+                    3
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "low"
+        },
+        {
+          "scene_token": "scene_42",
+          "native_scene": "Town10HD-010",
+          "native_frame": "027116",
+          "sample_token": "sample_1735724711600000",
+          "timestamp_us": 1735724711600000,
+          "n_shared_gt": 8,
+          "shared_gt_ids": [
+            "instance_11819",
+            "instance_11835",
+            "instance_11836",
+            "instance_11837",
+            "instance_11850",
+            "instance_11860",
+            "instance_11864",
+            "instance_11867"
+          ],
+          "correct_detected_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "rho": 0.0,
+          "rho_undefined_reason": null,
+          "rho_common_ids_count": 6,
+          "legal_edges": 16,
+          "targets": {
+            "ground": [
+              {
+                "det_id": "ground:sample_1735724711600000:0",
+                "class": "car",
+                "world_center_m": [
+                  83.13254670058551,
+                  52.01517703451367,
+                  0.3893572846749175
+                ],
+                "key": "scene_42/ground/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "ground:sample_1735724711600000:1",
+                "class": "car",
+                "world_center_m": [
+                  85.9954154917713,
+                  62.50451611675124,
+                  2.500909697401588
+                ],
+                "key": "scene_42/ground/pred/2",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "ground:sample_1735724711600000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.74973464551243,
+                  10.55966589702308,
+                  0.8001943256279855
+                ],
+                "key": "scene_42/ground/pred/7",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "ground:sample_1735724711600000:3",
+                "class": "car",
+                "world_center_m": [
+                  109.7839808832249,
+                  15.896764193335834,
+                  0.8258043460581255
+                ],
+                "key": "scene_42/ground/pred/8",
+                "evaluation_id": "instance_11835"
+              }
+            ],
+            "aerial": [
+              {
+                "det_id": "aerial:sample_1735724711600000:0",
+                "class": "car",
+                "world_center_m": [
+                  82.99223802812566,
+                  51.921310290294834,
+                  1.6103610835481064
+                ],
+                "key": "scene_42/aerial/pred/0",
+                "evaluation_id": "instance_11819"
+              },
+              {
+                "det_id": "aerial:sample_1735724711600000:1",
+                "class": "car",
+                "world_center_m": [
+                  85.85056955849528,
+                  62.120186432567664,
+                  6.841264070971015
+                ],
+                "key": "scene_42/aerial/pred/5",
+                "evaluation_id": "instance_11836"
+              },
+              {
+                "det_id": "aerial:sample_1735724711600000:2",
+                "class": "car",
+                "world_center_m": [
+                  102.20611570161634,
+                  9.334893250169564,
+                  4.61010312503776
+                ],
+                "key": "scene_42/aerial/pred/8",
+                "evaluation_id": "instance_11850"
+              },
+              {
+                "det_id": "aerial:sample_1735724711600000:3",
+                "class": "car",
+                "world_center_m": [
+                  110.18728855023154,
+                  14.398773759101289,
+                  5.326616399277718
+                ],
+                "key": "scene_42/aerial/pred/7",
+                "evaluation_id": "instance_11835"
+              }
+            ]
+          },
+          "arms": {
+            "no_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 0.0,
+              "U": 0.0,
+              "R_x0": 0.0,
+              "A": 0.0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [],
+              "support": []
+            },
+            "fixed_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 3.2749230123119273,
+              "R_x0": 3.2749230123119273,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            },
+            "budget_hist": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 4,
+              "pairs": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "objective_loss_m": 0.0,
+              "weight_m": 2.0,
+              "U": 3.2749230123119273,
+              "R_x0": 3.2749230123119273,
+              "A": 0,
+              "budget_activated": false,
+              "paused_conflict_records": 0,
+              "expired_records": 0,
+              "refresh_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "support": [
+                {
+                  "edge": [
+                    0,
+                    0
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "edge": [
+                    1,
+                    1
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "edge": [
+                    2,
+                    2
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "edge": [
+                    3,
+                    3
+                  ],
+                  "support": 0.8187307530779818,
+                  "written_us": 1735724711500000,
+                  "origin_edge": [
+                    3,
+                    3
+                  ]
+                }
+              ]
+            }
+          },
+          "contrasts": {
+            "fixed_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_no_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            },
+            "budget_hist_vs_fixed_hist": {
+              "added_true": 0,
+              "removed_false": 0,
+              "added_false": 0,
+              "removed_true": 0
+            }
+          },
+          "stratum": "low"
+        }
+      ]
+    }
+  ]
+}

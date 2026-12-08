@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirGround-Align Studio · 空地协同多目标一致性对齐原型系统</title>
+  <style>
+    :root { --navy:#1B365D; --blue:#2B6CB0; --teal:#0D9488; --red:#C53030; --bg:#F1F5F9; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#64748B; }
+    * { box-sizing: border-box; font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); }
+    header { background:var(--navy); color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:18px; letter-spacing:0.3px; }
+    header .meta { font-size:12px; opacity:0.88; }
+    main { max-width:1360px; margin:18px auto; padding:0 18px; display:grid; grid-template-columns:320px 1fr; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { margin:0 0 12px 0; font-size:15px; color:var(--navy); border-bottom:1px solid #E2E8F0; padding-bottom:8px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+    select, input[type=number], input[type=range] { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-size:13px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .btn { width:100%; margin-top:12px; padding:9px 12px; border:none; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; color:#fff; background:var(--blue); }
+    .btn.teal { background:var(--teal); }
+    .btn.outline { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+    .tabs { display:flex; gap:8px; margin-bottom:12px; }
+    .tab { padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:13px; font-weight:600; color:var(--muted); }
+    .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .canvas-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    canvas { width:100%; height:310px; border:1px solid #E2E8F0; border-radius:8px; background:#F8FAFC; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+    th, td { padding:7px 8px; border-bottom:1px solid #E2E8F0; text-align:right; }
+    th:first-child, td:first-child { text-align:left; font-weight:600; }
+    th { background:#F8FAFC; color:var(--navy); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .ok { background:#DCFCE7; color:#15803D; }
+    .warn { background:#FEE2E2; color:#B91C1C; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+    .kpi { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:10px; }
+    .kpi .v { font-size:18px; font-weight:700; color:var(--navy); }
+    .kpi .k { font-size:11px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <h1>AirGround-Align Studio v6.0 · 空地协同跨视角多目标一致性对齐系统</h1>
+  <div class="meta" id="healthBar">连接中...</div>
+</header>
+<main>
+  <aside class="card">
+    <h2>实验配置与受控扰动注入</h2>
+    <label>数据集协议切换 (3 套核心基准 / 26 景 5,007 帧)</label>
+    <select id="datasetSel" onchange="onDatasetChange()"></select>
+    <label>场景选择</label>
+    <select id="sceneSel"></select>
+    <label>帧索引 (单帧对照模式)</label>
+    <input type="number" id="frameIdx" value="50" min="0" max="200" />
+    <div class="row2">
+      <div><label>平移漂移 Δx (m)</label><input type="number" id="dx" value="4.0" step="0.5" /></div>
+      <div><label>平移漂移 Δy (m)</label><input type="number" id="dy" value="3.0" step="0.5" /></div>
+    </div>
+    <div class="row2">
+      <div><label>偏航漂移 Δθ (°)</label><input type="number" id="yaw" value="22.0" step="1.0" /></div>
+      <div><label>预算上限 η (m)</label><input type="number" id="eta" value="1.0" step="0.1" /></div>
+    </div>
+    <div class="row2">
+      <div><label>瞬时抖动 σ_xy (m)</label><input type="number" id="jxy" value="1.0" step="0.1" /></div>
+      <div><label>ID 串号率 (0~0.5)</label><input type="number" id="idswap" value="0.35" step="0.05" /></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="abruptSw" /> 启用分段位姿突变切换 (R6)</label>
+    <button class="btn" onclick="runFrame()">运行单帧多方法对照 (Ch 3 RC-RE+)</button>
+    <button class="btn teal" onclick="runSeq()">运行整场景双层时空协同 (Ch 4 Budget-ST-RC+)</button>
+    <button class="btn outline" onclick="exportLast()">导出 JSON 审计报告</button>
+  </aside>
+
+  <section class="card">
+    <div class="tabs">
+      <button class="tab active" id="tFrame" onclick="switchTab('frame')">① 单帧刚体共识 BEV 对照</button>
+      <button class="tab" id="tSeq" onclick="switchTab('seq')">② 连续序列预算红线监控</button>
+      <button class="tab" id="tAudit" onclick="switchTab('audit')">③ SQLite 运行审计账本</button>
+    </div>
+
+    <div id="paneFrame">
+      <div class="kpis" id="frameKpis"></div>
+      <div class="canvas-grid">
+        <div><div style="font-size:12px;font-weight:600;margin-bottom:4px;color:#475569">Hungarian 原始基线 (无刚体校准)</div><canvas id="cvHung" width="460" height="310"></canvas></div>
+        <div><div style="font-size:12px;font-weight:600;margin-bottom:4px;color:#C53030">RC-RE+ 本文方法 (SC² 共识 + IRLS + 安全门控)</div><canvas id="cvRC" width="460" height="310"></canvas></div>
+      </div>
+      <table id="tblFrame"><thead><tr><th>方法</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th><th>耗时 (ms)</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div id="paneSeq" style="display:none">
+      <div class="kpis" id="seqKpis"></div>
+      <canvas id="cvLoss" width="920" height="260" style="height:260px"></canvas>
+      <table id="tblSeq"><thead><tr><th>方法</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th><th>最大目标损失 (m)</th><th>超预算帧数</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div id="paneAudit" style="display:none">
+      <table id="tblAudit"><thead><tr><th>ID</th><th>UTC 时间</th><th>模式</th><th>场景</th><th>参数摘要</th><th>结果摘要</th><th>耗时 (ms)</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+let lastResult = null;
+async function init() {
+  const h = await (await fetch('/api/health')).json();
+  document.getElementById('healthBar').textContent = `状态: v${h.version} 正常 | ${h.n_datasets} 数据集 / ${h.n_catalog_scenes} 景 / ${h.n_catalog_frames} 帧 | 校验 ${h.config_digest}`;
+  const dsr = await (await fetch('/api/datasets')).json();
+  const dsel = document.getElementById('datasetSel');
+  dsel.innerHTML = dsr.datasets.map(d => `<option value="${d.id}">${d.label}</option>`).join('');
+  dsel.value = 'griffin25m_7scenes';
+  await onDatasetChange();
+}
+async function onDatasetChange() {
+  const ds = document.getElementById('datasetSel').value;
+  const sc = await (await fetch('/api/scenes?dataset=' + encodeURIComponent(ds))).json();
+  const sel = document.getElementById('sceneSel');
+  sel.innerHTML = sc.scenes.map(s => `<option value="${s.scene}">${s.scene} (${s.n_frames} 帧)</option>`).join('');
+  if (ds === 'griffin25m_7scenes') sel.value = 'scene_26';
+  await runFrame();
+}
+function switchTab(t) {
+  ['Frame','Seq','Audit'].forEach(k => {
+    document.getElementById('pane'+k).style.display = (k.toLowerCase()===t)?'block':'none';
+    document.getElementById('t'+k).classList.toggle('active', k.toLowerCase()===t);
+  });
+  if (t==='audit') loadAudit();
+}
+function drawBEV(canvasId, gxy, axy, predPairs, truePairs) {
+  const cv = document.getElementById(canvasId), ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const all = gxy.concat(axy);
+  if (!all.length) return;
+  let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
+  all.forEach(([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);});
+  const span = Math.max(maxX-minX+12, maxY-minY+12, 20);
+  const cx=(minX+maxX)/2, cy=(minY+maxY)/2;
+  const px = ([x,y])=>[24 + (x-(cx-span/2))/span*(cv.width-48), cv.height-24 - (y-(cy-span/2))/span*(cv.height-48)];
+  const tset = new Set(truePairs.map(e=>e[0]+','+e[1]));
+  const pset = new Set(predPairs.map(e=>e[0]+','+e[1]));
+  // FN dashed
+  truePairs.forEach(([i,j])=>{ if(!pset.has(i+','+j)){ const [x1,y1]=px(gxy[i]), [x2,y2]=px(axy[j]); ctx.setLineDash([4,3]); ctx.strokeStyle='#94A3B8'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); }});
+  ctx.setLineDash([]);
+  // Pred TP/FP
+  predPairs.forEach(([i,j])=>{ const [x1,y1]=px(gxy[i]), [x2,y2]=px(axy[j]); ctx.strokeStyle=tset.has(i+','+j)?'#15803D':'#C53030'; ctx.lineWidth=2.3; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+  gxy.forEach(p=>{ const [x,y]=px(p); ctx.fillStyle='#2B6CB0'; ctx.beginPath(); ctx.arc(x,y,4.2,0,Math.PI*2); ctx.fill(); });
+  axy.forEach(p=>{ const [x,y]=px(p); ctx.fillStyle='#D97706'; ctx.fillRect(x-3.5,y-3.5,7,7); });
+}
+async function runFrame() {
+  switchTab('frame');
+  const payload = { dataset:datasetSel.value, scene:sceneSel.value, frame_idx:+frameIdx.value, dx:+dx.value, dy:+dy.value, yaw_deg:+yaw.value };
+  const r = await (await fetch('/api/run_frame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})).json();
+  lastResult = r;
+  document.getElementById('frameKpis').innerHTML = `
+    <div class="kpi"><div class="v">${r.n_shared_gt}</div><div class="k">共享真值目标数</div></div>
+    <div class="kpi"><div class="v">${r.rc_triggered?'已触发校准':'安全退回 T0'}</div><div class="k">RC-RE+ 门控状态</div></div>
+    <div class="kpi"><div class="v">${(r.methods.rc_re_plus.f1*100).toFixed(1)}%</div><div class="k">RC-RE+ 当帧 F1</div></div>
+    <div class="kpi"><div class="v">${r.methods.rc_re_plus.latency_ms} ms</div><div class="k">RC-RE+ 单帧耗时</div></div>`;
+  drawBEV('cvHung', r.g_xy, r.a_xy_pert, r.methods.hungarian.pairs, r.true_edges);
+  drawBEV('cvRC', r.g_xy, r.a_xy_cal, r.methods.rc_re_plus.pairs, r.true_edges);
+  document.querySelector('#tblFrame tbody').innerHTML = Object.entries(r.methods).map(([k,v])=>`
+    <tr><td>${k}</td><td>${v.tp}</td><td>${v.fp}</td><td>${v.fn}</td><td>${(v.precision*100).toFixed(2)}%</td><td>${(v.recall*100).toFixed(2)}%</td><td><b>${(v.f1*100).toFixed(2)}%</b></td><td>${v.latency_ms}</td></tr>`).join('');
+}
+async function runSeq() {
+  switchTab('seq');
+  const payload = { dataset:datasetSel.value, scene:sceneSel.value, dx:+dx.value, dy:+dy.value, yaw_deg:+yaw.value, jitter_xy:+jxy.value, jitter_yaw:4.0, idswap_prob:+idswap.value, abrupt_switch:document.getElementById('abruptSw').checked, eta:+eta.value };
+  const r = await (await fetch('/api/run_sequence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})).json();
+  lastResult = r;
+  document.getElementById('seqKpis').innerHTML = `
+    <div class="kpi"><div class="v">${(r.methods.budget_st_rc_plus.f1*100).toFixed(2)}%</div><div class="k">Budget-ST-RC+ 序列 F1 (位姿记忆辅助 ${r.pose_assists} 帧)</div></div>
+    <div class="kpi"><div class="v">${r.over_eta_frames.budget_st_rc_plus} / ${r.n_frames}</div><div class="k">超预算帧数 (η=${payload.eta}m)</div></div>
+    <div class="kpi"><div class="v">${r.latency_ms.mean_per_frame} ms</div><div class="k">均值单帧耗时</div></div>
+    <div class="kpi"><div class="v">${r.latency_ms.fps} FPS</div><div class="k">端到端序列吞吐</div></div>`;
+  const cv = document.getElementById('cvLoss'), ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const tr = r.trajectory, ymax = Math.max(2.6, payload.eta*1.5);
+  const yOf = v => cv.height - 26 - (v/ymax)*(cv.height-44);
+  const xOf = i => 44 + i/Math.max(1,tr.length-1)*(cv.width-64);
+  ctx.setLineDash([6,4]); ctx.strokeStyle='#C53030'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(44, yOf(payload.eta)); ctx.lineTo(cv.width-20, yOf(payload.eta)); ctx.stroke(); ctx.setLineDash([]);
+  [['fixed_2.0','#D97706'], ['budget_st_rc','#2B6CB0'], ['budget_st_rc_plus','#0D9488']].forEach(([k,col])=>{
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath();
+    tr.forEach((pt,i)=>{ const x=xOf(i), y=yOf(pt[k]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
+  });
+  document.querySelector('#tblSeq tbody').innerHTML = Object.entries(r.methods).map(([k,v])=>`
+    <tr><td>${k}</td><td>${v.tp}</td><td>${v.fp}</td><td>${v.fn}</td><td>${(v.precision*100).toFixed(2)}%</td><td>${(v.recall*100).toFixed(2)}%</td><td><b>${(v.f1*100).toFixed(2)}%</b></td><td>${r.max_loss_m[k]??'—'}</td><td>${r.over_eta_frames[k]??'—'}</td></tr>`).join('');
+}
+async function loadAudit() {
+  const r = await (await fetch('/api/runs')).json();
+  document.querySelector('#tblAudit tbody').innerHTML = r.runs.map(x=>`
+    <tr><td>#${x.id}</td><td>${x.created_at}</td><td>${x.mode}</td><td>${x.scene}</td><td style="text-align:left">${JSON.stringify(x.params)}</td><td style="text-align:left">${JSON.stringify(x.summary)}</td><td>${x.latency_ms}</td></tr>`).join('');
+}
+function exportLast() {
+  if (!lastResult) return;
+  const blob = new Blob([JSON.stringify(lastResult, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'airground_align_report.json'; a.click();
+}
+init();
+</script>
+</body>
+</html>

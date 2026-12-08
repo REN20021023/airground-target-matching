@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large datasets, model weights, and feature caches
+datasets/
+data/
+models/
+weights/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
+*.tar
+*.tar.gz
+*.zip
+
+# Local SQLite databases & temporary outputs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store
+tmp/
