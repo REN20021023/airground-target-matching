@@ -81,7 +81,7 @@ def main() -> None:
         f'''
         <section class="slide">
           <h2>07 第 3 章实验（1/3）：随漂移增大的趋势与精度—精确率权衡</h2>
-          <div class="fig-wrap"><img src="{b64_img('fig3-6_drift_trend_3lines.png')}" alt="漂移与配对表现"/></div>
+          <div class="fig-wrap"><img src="{b64_img('fig3-7_real_aerial_comparison_grid.png')}" alt="Griffin-25m与Griffin-40m实景匹配对比"/></div>
           <div class="takeaway">Griffin-25m 留出 7 景上，距离分配在无漂移/轻度/重度/极端分别为 65.99% / 51.42% / 8.06% / 3.99%；重度漂移下 RANSAC-2Pt F1（65.26%）高于 RC-Only（63.54%），但 RC-Only 精确率更高（93.39% vs 92.84%）且保护无漂移帧（关门控重度 +1.63 pp、无漂移 −0.15 pp）。</div>
         </section>''',
 
@@ -119,7 +119,7 @@ def main() -> None:
         f'''
         <section class="slide">
           <h2>12 第 4 章实验（1/2）：代价上限消融与越线拦截片段</h2>
-          <div class="fig-wrap"><img src="{b64_img('fig4-4_weight_budget_trajectory.png')}" alt="历史权重与代价上限"/></div>
+          <div class="fig-wrap"><img src="{b64_img('fig4-6_real_temporal_comparison_grid.png')}" alt="连续帧多方法实景匹配对比"/></div>
           <div class="takeaway">在 5,215 帧次强抖动与串号压测中，同共识更新下固定权重与动态限权超限帧次分别为 51 和 0，F1 为 56.37% 和 56.30%；截取片段（95–148 帧）内动态限权超限 0 帧，其中第 135 帧为 0.00 m（固定权重 2.55 m）。</div>
         </section>''',
 
