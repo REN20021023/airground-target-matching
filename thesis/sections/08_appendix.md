@@ -6,13 +6,13 @@
 
 ### A.1 平面刚体距离不变性与无漂移帧回退条件
 
-设真实共视内点集合为 \(\mathcal{S}^\star = \{(i_m, j_m)\}_{m=1}^K\)（\(K \ge 2\)），在无检测噪声、语义类别合法、落入宽搜索门限（\(d_{\mathrm{gate}} = 25.0\text{ m}\)）且任意两车基线 \(d_{i_m i_n}^g \ge d_{\min} = 2.0\text{ m}\) 的条件下，对任意平面刚体变换 \(T_{\mathrm{err}} = (\mathbf{R}_{\mathrm{err}}, \mathbf{t}_{\mathrm{err}}) \in \mathrm{SE}(2)\)，由正交保距性 \(\mathbf{R}_{\mathrm{err}}^\top \mathbf{R}_{\mathrm{err}} = \mathbf{I}_2\) 有：
+设真实共视内点集合为 \(\mathcal{S}^\star = \{(i_m, j_m)\}_{m=1}^K\)（\(K \ge 2\)），在无检测噪声、语义类别合法、落入宽搜索门限（\(d_{\mathrm{gate}} = 25.0\text{ m}\)）且任意两目标基线 \(d_{i_m i_n}^g \ge d_{\min} = 2.0\text{ m}\) 的条件下，对任意平面刚体变换 \(T_{\mathrm{err}} = (\mathbf{R}_{\mathrm{err}}, \mathbf{t}_{\mathrm{err}}) \in \mathrm{SE}(2)\)，由正交保距性 \(\mathbf{R}_{\mathrm{err}}^\top \mathbf{R}_{\mathrm{err}} = \mathbf{I}_2\) 有：
 
 \[
 d_{j_m j_n}^a = \left\|\tilde{\mathbf{p}}_{j_m}^a - \tilde{\mathbf{p}}_{j_n}^a\right\|_2 = \left\|\mathbf{R}_{\mathrm{err}}\left(\mathbf{p}_{i_m}^g - \mathbf{p}_{i_n}^g\right)\right\|_2 = \left\|\mathbf{p}_{i_m}^g - \mathbf{p}_{i_n}^g\right\|_2 = d_{i_m i_n}^g
 \]
 
-因此真值对间均满足 \(\delta_{uv} = 0 < \tau_d\) 且构成相容团；当 \(K \ge 3\) 时，对任意 \(u \in \mathcal{S}^\star\) 有 \(s_u^{(2)} \ge (K - 1)(K - 2) > 0\)，与偏移幅值无关。需说明该结论仅在无噪条件下保证真值成团，并不排除含噪对称车流中伪相容团获得更高得分的可能。当真实无漂移且随机噪声引起的最优候选净收益增量满足 \(J^* - J_0 < 0.50\text{ m}\) 时，第 3.3.2 节分层检验的两档放行条件均不满足，算法按定义退回原坐标 \(A_t\)。证毕。
+因此真值对间均满足 \(\delta_{uv} = 0 < \tau_d\) 且构成相容团；当 \(K \ge 3\) 时，对任意 \(u \in \mathcal{S}^\star\) 有 \(s_u^{(2)} \ge (K - 1)(K - 2) > 0\)，与偏移幅值无关。需说明该结论仅在无噪条件下保证真值成团，并不排除含噪对称分布中伪相容团获得更高得分的可能。当真实无漂移且随机噪声引起的最优候选净收益增量满足 \(J^* - J_0 < 0.50\text{ m}\) 时，第 3.3.2 节分层检验的两档放行条件均不满足，算法按定义退回原坐标 \(A_t\)。证毕。
 
 ### A.2 近优候选筛选固定图目标让步上界
 
@@ -142,7 +142,7 @@ J_{\mathrm{cur}}(X_t^*) + w_t \sum_{e \in X_t^*} r_t(e) \ge J_{\mathrm{cur}}(X_t
 | 0.75 | 39.57 | 86.3 | **64.92** | **93.2** |
 | 1.00（改 33.48% 键） | 41.02 | 87.3 | **64.94** | **93.2** |
 
-注：3 种子实测；当 \(p=1.00\) 时对间距 \(\le 12\text{ m}\) 的邻近同类车共改写 11,838 / 35,361 条检测编号。
+注：3 种子实测；当 \(p=1.00\) 时对间距 \(\le 12\text{ m}\) 的邻近同类目标共改写 11,838 / 35,361 条检测编号。
 
 **表 B-2　代价上限敏感性扫描（Griffin-25m 测试集，随机抖动）**
 
