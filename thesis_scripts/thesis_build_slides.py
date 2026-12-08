@@ -49,7 +49,7 @@ def main() -> None:
           <h2>03 评测体系：以 Griffin 为核心主基准，两套真实数据补充外验</h2>
           <div class="stack-col">
             <div class="fig-wrap small"><img src="{b64_img('fig2_griffin_scene_sample.png')}" alt="Griffin 空地观测样例"/></div>
-            <div class="fig-wrap small"><img src="{b64_img('fig2-6_agvpreid_samples.png')}" alt="补充真实世界数据集观测"/></div>
+            <div class="fig-wrap small"><img src="{b64_img('fig2_v2u4real_camera_sample.png')}" alt="V2U4Real 实采空地观测"/></div>
           </div>
           <div class="takeaway">主基准：Griffin（25 m 主评测集含真实预测框+9 路图像+连续视频，40 m 高空子集测反向杂波迁移）；补充真实数据集：V2U4Real（9 景实采 LiDAR 标注框测纯几何/时序）与 AG-VPReID（4,377 张实拍行人裁剪测纯外观判别），口径独立、不混比。</div>
         </section>''',
