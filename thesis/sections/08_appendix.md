@@ -83,7 +83,7 @@ d_{j_m j_n}^a = \left\|\tilde{\mathbf{p}}_{j_m}^a - \tilde{\mathbf{p}}_{j_n}^a\r
 | RC + 带未匹配项 Sinkhorn OT | 65.92 / 63.54 / 62.49 | 20.84 / 15.87 / 14.76 | 86.19 / 83.49 / 69.84 | — |
 | **本文：VFM-RC / RC-Only（V2U4Real）** | 65.92 / 63.91 / 63.24 | **21.39** / **16.45** / **15.57** | **86.23** / 83.97 / 70.83 | 99.00 / **95.87** / **95.65** |
 
-注：前三行为二维中心本地适配实现，三维框直接配准对比见正文表 3-4。
+注：前三行为二维中心本地适配实现，三维框直接配准对比见正文表 3-5。
 
 **表 A-6　冻结视觉编码器替换对比（AUROC / Micro-F1，%）**
 
@@ -281,12 +281,12 @@ J_{\mathrm{cur}}(X_t^*) + w_t \sum_{e \in X_t^*} r_t(e) \ge J_{\mathrm{cur}}(X_t
 
 | 正文位置 | 对应实验或案例 | 归档记录文件（位于 `work/` 或 `thesis_v1/`） | 关键条件与归档说明 |
 | :--- | :--- | :--- | :--- |
-| 表 3-1、图 3-7 | 空间对齐消融与同帧双例 | `ch3_v4_frontier_suite.json`、`fig3_7_real_cases.json` | 案例 `scene_15 f=146` 与 `scene_26 f=142` |
-| 表 3-2、表 3-3、表 3-8、表 A-1、表 A-3 至表 A-6 | 外观特征、工作点、高空、实拍与编码器替换 | `vfm_multitask_results.json`、`griffin40m_vfm_multitask_results.json`、`agvpreid_vfm_results.json`、`sota_2024_2025_comparison.json`、`vfm_2024_backbones_results.json` | 冻结 `OpenCLIP ViT-B/32` + `DINOv2 ViT-S/14` |
-| 表 3-4 | `V2X-Reg++` 同条件对比与位姿误差 | `run_ch3_v2xregpp_author_eval.py`、`ch3_v2xregpp_author_results.json` | 公开三维框配准实现（三维框与平面投影两档） |
-| 表 3-5、表 A-2、图 3-6 | 单帧多基线、扩展集与七档趋势 | `ch3_rc_re_breakthrough.json`、`v5_calibrated_showdown_suite.json` | 七档模拟偏移；RE+ 完成 1,043/1,043 帧 |
-| 表 3-6、表 3-7、图 3-8 | 验证集、V2U4Real 与耗时权衡 | `v5_v2u4real_realworld_suite.json`、`v6_comprehensive_audit_suite.json` | 5 种子多预算曲线 6.74 ms/帧；独立等时 6.50 ms/帧 |
-| 表 4-1、表 4-4、表 4-5、图 4-4、表 B-1、表 B-2、表 B-8 至表 B-10 | 连续帧消融、越线片段与跨集对比 | `ch4_loss_trajectory.json`、`ch4_v4_breakthrough_suite.json`、`v5_calibrated_showdown_suite.json` | 图 4-4 为 `scene_26`、`seed=42` |
-| 表 4-2、图 4-5、表 B-6 | 固定参考点复见统计与双例 | `run_ch4_controlled_lifecycle.py`、`ch4_controlled_lifecycle_results.json` | 成功例 `Town07-012 / instance_10218`；反例 `Town03-000 / instance_121` |
-| 表 4-6 | 2024 年时序适配基线对比 | `sota_2024_2025_comparison.json`、`run_2024_2025_sota_baselines.py` | 跨视角目标级协议本地适配 |
+| 表 3-2、图 3-7 | 空间对齐消融与同帧双例 | `ch3_v4_frontier_suite.json`、`fig3_7_real_cases.json` | 案例 `scene_15 f=146` 与 `scene_26 f=142` |
+| 表 3-3、表 3-4、表 3-9、表 A-1、表 A-3 至表 A-6 | 外观特征、工作点、高空、实拍与编码器替换 | `vfm_multitask_results.json`、`griffin40m_vfm_multitask_results.json`、`agvpreid_vfm_results.json`、`sota_2024_2025_comparison.json`、`vfm_2024_backbones_results.json` | 冻结 `OpenCLIP ViT-B/32` + `DINOv2 ViT-S/14` |
+| 表 3-5 | `V2X-Reg++` 同条件对比与位姿误差 | `run_ch3_v2xregpp_author_eval.py`、`ch3_v2xregpp_author_results.json` | 公开三维框配准实现（三维框与平面投影两档） |
+| 表 3-6、表 A-2、图 3-6 | 单帧多基线、扩展集与七档趋势 | `ch3_rc_re_breakthrough.json`、`v5_calibrated_showdown_suite.json` | 七档模拟偏移；RE+ 完成 1,043/1,043 帧 |
+| 表 3-7、表 3-8、图 3-8 | 验证集、V2U4Real 与耗时权衡 | `v5_v2u4real_realworld_suite.json`、`v6_comprehensive_audit_suite.json` | 5 种子多预算曲线 6.74 ms/帧；独立等时 6.50 ms/帧 |
+| 表 4-2、表 4-5、表 4-6、图 4-4、表 B-1、表 B-2、表 B-8 至表 B-10 | 连续帧消融、越线片段与跨集对比 | `ch4_loss_trajectory.json`、`ch4_v4_breakthrough_suite.json`、`v5_calibrated_showdown_suite.json` | 图 4-4 为 `scene_26`、`seed=42` |
+| 表 4-3、图 4-5、表 B-6 | 固定参考点复见统计与双例 | `run_ch4_controlled_lifecycle.py`、`ch4_controlled_lifecycle_results.json` | 成功例 `Town07-012 / instance_10218`；反例 `Town03-000 / instance_121` |
+| 表 4-7 | 2024 年时序适配基线对比 | `sota_2024_2025_comparison.json`、`run_2024_2025_sota_baselines.py` | 跨视角目标级协议本地适配 |
 | 图 5-2、表 5-2、表 5-3、表 B-5 | 本地回放实测与验收套件 | `thesis_v1/system_playback_trace.json`、`ch5_system_verification_v6.json` | `AirGround-Align Studio v6.0.0`（摘要 `4ab0429197a8833f`，`run_id=2, 3`） |
