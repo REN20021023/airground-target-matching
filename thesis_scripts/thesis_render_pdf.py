@@ -251,13 +251,25 @@ class NPUZouThesisBook(rb.ReviewBook):
         label = block.label
         is_alg = (block.kind == 'algorithm')
         header, alignment, *cells = block.rows
+        has_group_hdr = (not is_alg) and any('::' in h for h in header)
+        if has_group_hdr:
+            hdr_groups = [h.split('::', 1)[0].strip() if '::' in h else None for h in header]
+            hdr_subs = [h.split('::', 1)[1].strip() if '::' in h else h.strip() for h in header]
+        else:
+            hdr_groups = [None] * len(header)
+            hdr_subs = list(header)
+
+        def is_cat_row(r):
+            return (not is_alg) and len(r) >= 3 and bool(r[0].strip()) and all(not c.strip() for c in r[1:])
+
+        data_only_cells = [r for r in cells if not is_cat_row(r)] or cells
         aligns = []
-        for symbol, col in zip(alignment, zip(*cells)):
+        for symbol, col in zip(alignment, zip(*data_only_cells)):
             if is_alg:
                 aligns.append('L')
             elif symbol.startswith(':') and symbol.endswith(':'):
                 aligns.append('C')
-            elif symbol.endswith(':') or all(rb.NUMBER.fullmatch(c.replace('**', '').strip()) for c in col):
+            elif symbol.endswith(':') or all(rb.NUMBER.fullmatch(c.replace('**', '').strip()) for c in col if c.strip()):
                 aligns.append('R')
             else:
                 aligns.append('L')
@@ -269,20 +281,25 @@ class NPUZouThesisBook(rb.ReviewBook):
                 widths = [54.0, BODY - 54.0]
                 chosen = (size, pad, widths)
                 break
-            widths = self.column_widths_smart(header, cells, aligns, size, pad, single_line)
+            widths = self.column_widths_smart(hdr_subs, data_only_cells, aligns, size, pad, single_line)
             if widths is not None:
                 chosen = (size, pad, widths)
                 break
         if chosen is None:
             size, pad = 8.4, 2.6
             right_bool = [a == 'R' for a in aligns]
-            widths = self.column_widths(header, cells, right_bool, size, pad, single_line)
+            widths = self.column_widths(hdr_subs, data_only_cells, right_bool, size, pad, single_line)
         else:
             size, pad, widths = chosen
 
-        ypad, tail = 3.8, 12.0
+        ypad, tail = 3.6, 12.0
 
         def plan(row_cells, is_head):
+            if (not is_head) and is_cat_row(row_cells):
+                cat_txt = row_cells[0].strip().replace('**', '')
+                lines = self.m.richlines(cat_txt, size, BODY - 8.0, font='S')
+                lp = sample.line_plan(lines, size + 3.5, 2.3)
+                return ('__CAT__', lp), lp[1] + 2 * (ypad - 0.5)
             plans = []
             font = 'B' if is_head else 'S'
             for c, w, al in zip(row_cells, widths, aligns):
@@ -297,8 +314,78 @@ class NPUZouThesisBook(rb.ReviewBook):
                 plans.append(sample.line_plan(lines, size + 3.5, 2.3))
             return plans, max(h for _, h in plans) + 2 * ypad
 
-        def draw(row, is_head=False):
+        def plan_grouped_header():
+            # Group spans: list of (start_col, end_col_excl, group_title_or_None)
+            spans = []
+            ci = 0
+            while ci < len(hdr_groups):
+                g = hdr_groups[ci]
+                cj = ci + 1
+                if g is not None:
+                    while cj < len(hdr_groups) and hdr_groups[cj] == g:
+                        cj += 1
+                spans.append((ci, cj, g))
+                ci = cj
+            top_plans = []
+            for c0, c1, g in spans:
+                span_w = sum(widths[c0:c1])
+                if g is not None:
+                    lines = self.m.richlines(g, size, max(12.0, span_w - 2 * pad), font='B')
+                    top_plans.append((c0, c1, g, sample.line_plan(lines, size + 3.2, 2.0)))
+                else:
+                    lines = self.m.richlines(hdr_subs[c0], size, max(12.0, span_w - 2 * pad), font='B')
+                    top_plans.append((c0, c1, None, sample.line_plan(lines, size + 3.2, 2.0)))
+            top_h = max((lp[1] for _, _, g, lp in top_plans if g is not None), default=size + 3.5) + 2 * 3.0
+            sub_plans = []
+            for ci, (sub_t, w) in enumerate(zip(hdr_subs, widths)):
+                if hdr_groups[ci] is not None:
+                    lines = self.m.richlines(sub_t, size, max(8.0, w - 2 * pad), font='B')
+                    sub_plans.append(sample.line_plan(lines, size + 3.2, 2.0))
+                else:
+                    sub_plans.append(([], 0.0))
+            sub_h = max((h for _, h in sub_plans), default=size + 3.5) + 2 * 3.0
+            total_h = top_h + sub_h
+            return (top_plans, sub_plans, top_h, sub_h), total_h
+
+        def draw_grouped_header(gh):
+            (top_plans, sub_plans, top_h, sub_h), total_h = gh
+            y0 = self.y
+            # Draw top spans and vertically centered ungrouped columns
+            for c0, c1, g, (lines, lh) in top_plans:
+                x0 = LEFT + sum(widths[:c0])
+                span_w = sum(widths[c0:c1])
+                if g is not None:
+                    ty = y0 + (top_h - lh) / 2.0
+                    for b, offset in lines:
+                        self.place(b, x0 + (span_w - b.w) / 2.0, ty + offset)
+                    # Thin partial rule under grouped header span (with slight horizontal inset)
+                    self.rule(x0 + 2.5, y0 + top_h, x0 + span_w - 2.5, y0 + top_h, 0.45)
+                else:
+                    ty = y0 + (total_h - lh) / 2.0
+                    for b, offset in lines:
+                        self.place(b, x0 + (span_w - b.w) / 2.0, ty + offset)
+            # Draw sub-header labels for grouped columns
+            x = LEFT
+            for ci, ((lines, lh), w) in enumerate(zip(sub_plans, widths)):
+                if hdr_groups[ci] is not None:
+                    sy = y0 + top_h + (sub_h - lh) / 2.0
+                    for b, offset in lines:
+                        self.place(b, x + (w - b.w) / 2.0, sy + offset)
+                x += w
+            self.y = y0 + total_h
+
+        def draw(row, is_head=False, is_first_body=False):
             plans, height = row
+            if isinstance(plans, tuple) and len(plans) == 2 and plans[0] == '__CAT__':
+                lines, lh = plans[1]
+                if not is_first_body:
+                    self.rule(LEFT, self.y, RIGHT, self.y, 0.45)
+                ty = self.y + (height - lh) / 2.0
+                for b, offset in lines:
+                    self.place(b, LEFT + (BODY - b.w) / 2.0, ty + offset)
+                self.y += height
+                self.rule(LEFT, self.y, RIGHT, self.y, 0.45)
+                return
             x = LEFT
             self.y += ypad
             for (lines, _), w, al in zip(plans, widths, aligns):
@@ -316,7 +403,7 @@ class NPUZouThesisBook(rb.ReviewBook):
             self.y += height - ypad
             assert abs(x - RIGHT) < 1e-5
 
-        head = plan(header, True)
+        head = plan_grouped_header() if has_group_hdr else plan(header, True)
         rows = [plan(c, False) for c in cells]
         out = {
             'source': [block.start, block.end], 'columns': len(header), 'pages': [], 'rows': [],
@@ -339,7 +426,10 @@ class NPUZouThesisBook(rb.ReviewBook):
             self.draw_lines(caplines, center=not is_alg)
             self.y += ch + 6
             self.rule(LEFT, self.y, RIGHT, self.y, 1.20)
-            draw(head, is_head=True)
+            if has_group_hdr:
+                draw_grouped_header(head)
+            else:
+                draw(head, is_head=True)
             self.rule(LEFT, self.y, RIGHT, self.y, 0.55)
             # Determine how many rows fit on this page, avoiding a 1-row orphan continuation
             j = first
@@ -352,7 +442,7 @@ class NPUZouThesisBook(rb.ReviewBook):
             assert j > first
             for k in range(first, j):
                 top_r = self.y
-                draw(rows[k], is_head=False)
+                draw(rows[k], is_head=False, is_first_body=(k == first))
                 out['rows'].append({'line': first_line + k, 'page': p, 'top_pt': round(top_r, 2), 'bottom_pt': round(self.y, 2)})
             self.rule(LEFT, self.y, RIGHT, self.y, 1.20)
             self.y += tail

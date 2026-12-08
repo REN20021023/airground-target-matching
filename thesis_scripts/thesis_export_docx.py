@@ -315,7 +315,18 @@ def add_rich_text(p, text: str, *, zh: str = '宋体', size_pt: float = 12.0, bo
                     set_run_font(r, zh=zh, size_pt=size_pt, bold=bold)
 
 
-def set_three_line_borders(table):
+def set_cell_borders(cell, top=None, bottom=None):
+    tcPr = cell._tc.get_or_add_tcPr()
+    parts = []
+    if top is not None:
+        parts.append(f'<w:top w:val="single" w:sz="{top}" w:space="0" w:color="000000"/>')
+    if bottom is not None:
+        parts.append(f'<w:bottom w:val="single" w:sz="{bottom}" w:space="0" w:color="000000"/>')
+    if parts:
+        tcPr.append(parse_xml(f'<w:tcBorders {nsdecls("w")}>{"".join(parts)}</w:tcBorders>'))
+
+
+def set_three_line_borders(table, header_rows: int = 1):
     tblPr = table._tbl.tblPr
     borders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
@@ -326,17 +337,12 @@ def set_three_line_borders(table):
         '</w:tblBorders>'
     )
     tblPr.append(borders)
-    # Header row bottom border (0.75 pt = sz 6) + repeat header
-    if table.rows:
-        trPr = table.rows[0]._tr.get_or_add_trPr()
+    for hr in range(min(header_rows, len(table.rows))):
+        trPr = table.rows[hr]._tr.get_or_add_trPr()
         trPr.append(OxmlElement('w:tblHeader'))
-        for cell in table.rows[0].cells:
-            tcPr = cell._tc.get_or_add_tcPr()
-            tcPr.append(parse_xml(
-                f'<w:tcBorders {nsdecls("w")}>'
-                '  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
-                '</w:tcBorders>'
-            ))
+    if len(table.rows) >= header_rows and header_rows > 0:
+        for cell in table.rows[header_rows - 1].cells:
+            set_cell_borders(cell, bottom=6)
 
 
 def set_borderless_table(table):
@@ -607,20 +613,94 @@ def build_docx() -> None:
             data_rows = [r for idx_r, r in enumerate(raw_rows) if not (idx_r == 1 and all(re.fullmatch(r':?-{2,}:?', c) for c in r))]
             if data_rows:
                 ncols = max(len(r) for r in data_rows)
-                tbl = doc.add_table(rows=len(data_rows), cols=ncols)
-                tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-                set_three_line_borders(tbl)
-                for r_idx, row in enumerate(data_rows):
+                hdr = data_rows[0]
+                body_rows = data_rows[1:]
+                has_group_hdr = any('::' in h for h in hdr)
+                if has_group_hdr:
+                    hdr_groups = [h.split('::', 1)[0].strip() if '::' in h else None for h in hdr] + [None] * (ncols - len(hdr))
+                    hdr_subs = [h.split('::', 1)[1].strip() if '::' in h else h.strip() for h in hdr] + [''] * (ncols - len(hdr))
+                    tbl = doc.add_table(rows=2 + len(body_rows), cols=ncols)
+                    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+                    set_three_line_borders(tbl, header_rows=2)
+                    # Merge grouped top header spans and vertically merge ungrouped columns
+                    ci = 0
+                    while ci < ncols:
+                        g = hdr_groups[ci]
+                        if g is not None:
+                            cj = ci + 1
+                            while cj < ncols and hdr_groups[cj] == g:
+                                cj += 1
+                            c_top = tbl.cell(0, ci)
+                            if cj - ci > 1:
+                                c_top = c_top.merge(tbl.cell(0, cj - 1))
+                            c_top.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                            set_cell_borders(c_top, bottom=4)
+                            p = c_top.paragraphs[0]
+                            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                            p.paragraph_format.space_before = Pt(2)
+                            p.paragraph_format.space_after = Pt(2)
+                            add_rich_text(p, g, zh='黑体', size_pt=9.5, bold=True)
+                            for ck in range(ci, cj):
+                                c_sub = tbl.cell(1, ck)
+                                c_sub.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                                set_cell_borders(c_sub, bottom=6)
+                                ps = c_sub.paragraphs[0]
+                                ps.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                                ps.paragraph_format.space_before = Pt(2)
+                                ps.paragraph_format.space_after = Pt(2)
+                                add_rich_text(ps, hdr_subs[ck], zh='黑体', size_pt=9.5, bold=True)
+                            ci = cj
+                        else:
+                            c_m = tbl.cell(0, ci).merge(tbl.cell(1, ci))
+                            c_m.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                            set_cell_borders(c_m, bottom=6)
+                            p = c_m.paragraphs[0]
+                            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                            p.paragraph_format.space_before = Pt(2)
+                            p.paragraph_format.space_after = Pt(2)
+                            add_rich_text(p, hdr_subs[ci], zh='黑体', size_pt=9.5, bold=True)
+                            ci += 1
+                    row_offset = 2
+                else:
+                    tbl = doc.add_table(rows=len(data_rows), cols=ncols)
+                    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+                    set_three_line_borders(tbl, header_rows=1)
                     for c_idx in range(ncols):
-                        val = row[c_idx] if c_idx < len(row) else ''
-                        cell = tbl.rows[r_idx].cells[c_idx]
+                        val = hdr[c_idx] if c_idx < len(hdr) else ''
+                        cell = tbl.rows[0].cells[c_idx]
                         cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
                         p = cell.paragraphs[0]
                         p.alignment = WD_ALIGN_PARAGRAPH.LEFT if c_idx == 0 else WD_ALIGN_PARAGRAPH.CENTER
                         p.paragraph_format.space_before = Pt(2)
                         p.paragraph_format.space_after = Pt(2)
                         p.paragraph_format.line_spacing = 1.15
-                        add_rich_text(p, val, zh='黑体' if r_idx == 0 else '宋体', size_pt=9.5, bold=(r_idx == 0))
+                        add_rich_text(p, val, zh='黑体', size_pt=9.5, bold=True)
+                    row_offset = 1
+
+                for b_idx, row in enumerate(body_rows):
+                    tr_idx = row_offset + b_idx
+                    padded = row + [''] * (ncols - len(row))
+                    is_cat = ncols >= 3 and bool(padded[0].strip()) and all(not c.strip() for c in padded[1:])
+                    if is_cat:
+                        c_cat = tbl.cell(tr_idx, 0).merge(tbl.cell(tr_idx, ncols - 1))
+                        c_cat.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                        set_cell_borders(c_cat, top=(None if b_idx == 0 else 4), bottom=4)
+                        p = c_cat.paragraphs[0]
+                        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                        p.paragraph_format.space_before = Pt(2)
+                        p.paragraph_format.space_after = Pt(2)
+                        add_rich_text(p, padded[0].strip().replace('**', ''), zh='宋体', size_pt=9.5, bold=False)
+                    else:
+                        for c_idx in range(ncols):
+                            val = padded[c_idx]
+                            cell = tbl.rows[tr_idx].cells[c_idx]
+                            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+                            p = cell.paragraphs[0]
+                            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if (c_idx > 0 or has_group_hdr) else WD_ALIGN_PARAGRAPH.LEFT
+                            p.paragraph_format.space_before = Pt(2)
+                            p.paragraph_format.space_after = Pt(2)
+                            p.paragraph_format.line_spacing = 1.15
+                            add_rich_text(p, val, zh='宋体', size_pt=9.5, bold=False)
                 embedded_tabs += 1
             continue
 

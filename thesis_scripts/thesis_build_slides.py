@@ -95,7 +95,7 @@ def main() -> None:
         f'''
         <section class="slide">
           <h2>09 第 3 章实验（3/3）：同帧案例与外观工作点对比</h2>
-          <div class="fig-wrap"><img src="{b64_img('fig3-7_same_frame_comparison.png')}" alt="同帧配对对照"/></div>
+          <div class="fig-wrap"><img src="{b64_img('fig3-7_real_aerial_comparison_grid.png')}" alt="空地实景多方法匹配对比"/></div>
           <div class="takeaway">Griffin-25m 官方验证重度漂移（12,616 参考对 / 1,833 双端均检出）：VFM-RC（双向归一默认点）将全量 F1 由 15.67% 提至 16.45%（精确率 43.32%）；直接余弦工作点 F1 18.32% 但精确率降至 41.16%，且在 40 m 无漂移帧误配由 65 增至 972。</div>
         </section>''',
 
